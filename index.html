@@ -113,6 +113,16 @@ tfoot td{font-weight:700;font-size:1.125rem}
 .kort li:first-child{border-top:0}
 .kort p{overflow-wrap:anywhere}
 
+/* Oppsett */
+.oppsett{margin-top:1.25rem;gap:1.25rem}
+.oppsett section{background:var(--hvit);border-radius:.75rem;padding:1.25rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.875rem;align-content:start}
+.oppsett section>.dempet{margin-top:-.375rem;font-size:.9375rem}
+.felt{display:flex;flex-wrap:wrap;gap:.375rem;margin-top:.5rem}
+.felt button{background:#eceef1;border:0;border-radius:.25rem;padding:.375rem .625rem;font-size:.9375rem}
+.felt button:hover{background:var(--mint)}
+.boble{background:#eceef1;border-radius:1rem 1rem 1rem .25rem;padding:.875rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;max-width:26rem;margin:.5rem 0}
+[data-mal][hidden]{display:none}
+
 /* Dialog */
 dialog{border:0;padding:0;border-radius:.875rem;width:min(34rem,calc(100vw - 1.5rem));max-height:calc(100dvh - 2rem);color:var(--blekk);background:var(--hvit)}
 dialog::backdrop{background:rgba(0,0,0,.65)}
@@ -150,6 +160,9 @@ form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
 @media(min-width:60rem){
   .innhold{grid-template-columns:minmax(0,1fr) 21rem;gap:2.5rem}
   .plan{padding-top:7.25rem}
+  .oppsett{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .oppsett .bred{grid-column:2;grid-row:1/span 3}
+  .oppsett>.feilmld,.oppsett>div{grid-column:1/-1}
   .hybel{padding:1.125rem 1.5rem}
 }
 @media(max-width:43.99rem){
@@ -158,7 +171,7 @@ form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
   .innhold,.side{padding-left:1rem;padding-right:1rem}
   .hybel{grid-template-columns:2.25rem minmax(0,1fr) auto;padding:1rem;gap:.125rem .75rem}
   .meny{position:fixed;inset:auto 0 0;background:var(--hvit);box-shadow:0 -8px 24px -12px rgba(0,0,0,.3);padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom));z-index:5}
-  .meny button{flex:1;padding:.75rem .125rem;color:var(--dempet);font-size:.9375rem}
+  .meny button{flex:1;padding:.75rem 0;color:var(--dempet);font-size:.875rem}
   .meny button:hover{color:var(--blekk)}
   .meny button[aria-current=page]{background:var(--mint);color:var(--nord-m)}
   .topp{padding:.75rem 1rem}
@@ -176,6 +189,7 @@ form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
     <button data-vis="kalender">Kalender</button>
     <button data-vis="faktura">Faktura</button>
     <button data-vis="firmaer">Firmaer</button>
+    <button data-vis="oppsett">Oppsett</button>
   </nav>
   <button class="knapp" id="ny">Ny booking</button>
 </div></header>
@@ -185,7 +199,7 @@ form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
 
 <script>
 "use strict";
-const LAGER = "hybel-demo-v3", $ = s => document.querySelector(s);
+const LAGER = "hybel-demo-v4", $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* Datoer er alltid tekst (ÅÅÅÅ-MM-DD), regnet i UTC, så ingen dag kan forskyves av tidssone. */
@@ -234,7 +248,18 @@ function startdata() {
     { id: 1, navn: "Eksempel Transport AS", orgnr: "000000001", adresse: "Prøveveien 10", postnr: "0000", sted: "Eksempelby", epost: "faktura@transport.example" },
     { id: 2, navn: "Demo Bygg AS", orgnr: "000000002", adresse: "Prøveveien 22", postnr: "0000", sted: "Eksempelby", epost: "faktura@bygg.example" },
   ];
-  return { bookinger, logg, firmaer, nesteFirma: 3, nesteId: id + 1, antall: 6, dag: t };
+  const o = {
+    adresse: "Eksempelveien 1, Tromsø", inn: "15:00", ut: "11:00", kontakt: "000 00 900",
+    ytter: "4417", wifi: "Hybler-gjest", wifipass: "eksempel-passord", prisNatt: 700, prisMnd: 9500, avsender: "Hybler",
+    maler: {
+      nb: "Hei {fornavn}! Velkommen til Hybel {hybel}, {adresse}.\nYtterdør: {ytterdør}\nHybeldør: {dørkode}\nWiFi: {wifi}, passord: {wifipassord}\nInnsjekk {fra} kl. {innsjekk}. Utsjekk {til} kl. {utsjekk}.\nSpørsmål? Ring {kontakt}.",
+      en: "Hi {fornavn}! Welcome to room {hybel}, {adresse}.\nMain entrance: {ytterdør}\nRoom door: {dørkode}\nWiFi: {wifi}, password: {wifipassord}\nCheck-in {fra} at {innsjekk}. Check-out {til} at {utsjekk}.\nQuestions? Call {kontakt}.",
+      ut: "Hei {fornavn}! Vi minner om utsjekk fra Hybel {hybel} {til} innen kl. {utsjekk}. God tur hjem!",
+      kode: "Hei {fornavn}! Ytterdøra har fått ny kode: {ytterdør}. Koden til hybelen er den samme som før.",
+    },
+  };
+  for (const x of bookinger) if (x.sms) x.fikkYtter = o.ytter;
+  return { bookinger, logg, firmaer, oppsett: o, nesteFirma: 3, nesteId: id + 1, antall: 6, dag: t };
 }
 const KURS = ["Yrkessjåfør grunnutdanning", "Yrkessjåfør etterutdanning", "Lastebil", "Lastebil med henger", "Lett lastebil", "Personbil"];
 const firma = id => D.firmaer.find(f => f.id === id);
@@ -258,11 +283,29 @@ const prisTekst = b => `${kr(b.pris)} per ${b.type === "mnd" ? "måned" : "natt"
 let toastT;
 function toast(s) { const e = $("#toast"); const d = $("#dlg"); (d.open ? d : document.body).append(e); e.textContent = s; e.classList.add("vis"); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove("vis"), 3200); }
 
+/* ---------- SMS ---------- */
+const MALER = { nb: "Velkomst på norsk", en: "Velkomst på engelsk", ut: "Påminnelse om utsjekk", kode: "Ny ytterdørkode" };
+const FELT = ["fornavn", "navn", "hybel", "dørkode", "ytterdør", "wifi", "wifipassord", "adresse", "fra", "til", "innsjekk", "utsjekk", "kontakt"];
+/* En linje utelates hvis den bruker et felt som er tomt, så gjesten aldri får «WiFi: ,». */
+function flett(mal, b, o = D.oppsett) {
+  const v = { fornavn: b.navn.split(" ")[0], navn: b.navn, hybel: b.hybel, "dørkode": b.kode, "ytterdør": o.ytter, wifi: o.wifi, wifipassord: o.wifipass, adresse: o.adresse, fra: lang(b.fra), til: lang(b.til), innsjekk: o.inn, utsjekk: o.ut, kontakt: o.kontakt };
+  return mal.split("\n").filter(l => ![...l.matchAll(/\{([^{}]+)\}/g)].some(m => m[1] in v && String(v[m[1]]).trim() === "")).join("\n").replace(/\{([^{}]+)\}/g, (hel, n) => n in v ? v[n] : hel);
+}
+const ukjente = mal => [...mal.matchAll(/\{([^{}]*)\}/g)].map(m => m[1]).filter(n => !FELT.includes(n));
+/* Vanlige tegn: 160 i én SMS, 153 per del. Spesialtegn (emoji, tankestrek): 70 og 67. */
+function smsDeler(t) {
+  const gsm = /^[@£$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !"#¤%&'()*+,\-./0-9:;<=>?¡A-ZÄÖÑÜ§¿a-zäöñüà^{}\\\[~\]|€]*$/.test(t);
+  const n = gsm ? t.length + (t.match(/[\^{}\\\[~\]|€]/g) || []).length : t.length, [en, del] = gsm ? [160, 153] : [70, 67];
+  const d = n <= en ? 1 : Math.ceil(n / del); return `${n} tegn, sendes som ${d} SMS${gsm ? "" : ". Et spesialtegn gjør meldingen dyrere"}`;
+}
+const manglerYtter = () => D.bookinger.filter(b => b.sms && b.til > iDag() && b.fikkYtter !== D.oppsett.ytter && D.oppsett.ytter);
+
 /* ---------- Sider ---------- */
 function tegn() {
   document.querySelectorAll("[data-vis]").forEach(k => k.dataset.vis === vis ? k.setAttribute("aria-current", "page") : k.removeAttribute("aria-current"));
-  $("#main").innerHTML = { oversikt, kalender, faktura, firmaer }[vis]();
-  lagre();
+  if (vis === "oppsett" && $("#oppsettForm")) return lagre();
+  $("#main").innerHTML = { oversikt, kalender, faktura, firmaer, oppsett }[vis]();
+  lagre(); forhandsvis();
 }
 
 function oversikt() {
@@ -285,7 +328,7 @@ function oversikt() {
   return `<section class="blaatime"><svg viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#5a1216" d="M0 105 90 78 170 92 280 40 350 66 430 30 520 74 610 52 700 88 790 36 860 60 960 18 1050 70 1130 50 1200 80V180H0Z"/><path fill="#2b0c0f" d="M0 130 120 98 210 118 330 74 420 108 540 84 660 122 760 82 880 112 980 64 1080 106 1200 92V180H0Z"/><path fill="#0b0506" d="M0 152 160 130 300 146 460 118 620 148 800 124 960 146 1090 122 1200 138V180H0Z"/></svg>
     <div class="tekst"><p class="stor">${ledig ? `${ute} av ${D.antall} utleid` : "Alt er utleid"}</p><p class="liten">${ledig === 0 ? "Ingen ledige hybler i dag" : ledig === 1 ? "Én hybel er ledig i dag" : `${ledig} hybler er ledige i dag`}</p></div></section>
   <div class="innhold"><section><div class="hybler">${rader}</div><p class="forklar">Strekene viser belegget de neste 14 nettene. Grått er neste gjest.</p></section>
-  <section class="plan">${feil.map(b => `<div class="varsel"><p><strong>Koden til ${esc(b.navn)} har ikke nådd låsen på Hybel ${b.hybel}.</strong> Gjesten kommer ikke inn før dette er løst.</p><button class="knapp" data-igjen="${b.id}">Prøv igjen</button></div>`).join("")}
+  <section class="plan">${manglerYtter().length ? `<div class="varsel"><p><strong>Ytterdøra har fått ny kode.</strong> ${manglerYtter().length === 1 ? "1 gjest" : manglerYtter().length + " gjester"} har bare fått den gamle.</p><button class="knapp" data-ytter>Send ny kode</button></div>` : ""}${feil.map(b => `<div class="varsel"><p><strong>Koden til ${esc(b.navn)} har ikke nådd låsen på Hybel ${b.hybel}.</strong> Gjesten kommer ikke inn før dette er løst.</p><button class="knapp" data-igjen="${b.id}">Prøv igjen</button></div>`).join("")}
     <h2>De neste to ukene</h2>
     <ul class="liste">${hend.map(([d, v, b]) => `<li><span class="naar">${dag(d)}</span><span class="hva">${esc(b.navn)} ${v} Hybel&nbsp;${b.hybel}${v === "kommer til" && !b.sms ? `<br><span class="obs-tekst">SMS ikke sendt</span>` : ""}</span><button data-booking="${b.id}" aria-label="Vis bookingen til ${esc(b.navn)}">Vis</button></li>`).join("") || `<li><span class="hva">Ingen kommer eller reiser.</span></li>`}</ul></section></div>`;
 }
@@ -347,6 +390,28 @@ function firmaer() {
       : `<p style="margin-top:1rem">Ingen firmaer ennå. Legg inn arbeidsgivere som skal ha faktura.</p>`}</div>`;
 }
 
+let malNaa = "nb";
+const eksempelGjest = () => D.bookinger.find(b => naaBor(b.hybel) === b) || { navn: "Kari Eksempel", hybel: 1, kode: "001234", fra: iDag(), til: pluss(iDag(), 5) };
+function oppsett() {
+  const o = D.oppsett, f = (navn, tekst, ekstra = "") => `<label>${tekst}<input name="${navn}" value="${esc(o[navn])}" autocomplete="off" ${ekstra}></label>`;
+  return `<div class="side"><h2>Oppsett</h2><form id="oppsettForm" class="oppsett">
+    <section><h3>Huset</h3>${f("adresse", "Adresse", 'maxlength="100"')}<div class="to">${f("inn", "Innsjekk fra", 'type="time" required')}${f("ut", "Utsjekk innen", 'type="time" required')}</div>${f("kontakt", "Telefon gjestene kan ringe", 'type="tel" maxlength="20"')}</section>
+    <section><h3>Ytterdør og WiFi</h3>${f("ytter", "Kode til ytterdøra", 'inputmode="numeric" maxlength="12"')}<p class="dempet">Felles for alle gjester. Endrer du koden, sier appen fra om hvem som må få den nye.</p>${f("wifi", "Navn på WiFi", 'maxlength="32"')}${f("wifipass", "Passord til WiFi", 'maxlength="63"')}</section>
+    <section><h3>Standardpriser</h3><div class="to">${f("prisNatt", "Per natt", 'type="number" min="0" step="1" required')}${f("prisMnd", "Per måned", 'type="number" min="0" step="1" required')}</div><p class="dempet">Fylles inn på nye bookinger og kan endres på hver enkelt.</p></section>
+    <section class="bred"><h3>SMS</h3>${f("avsender", "Avsendernavn", 'maxlength="11" required')}<p class="dempet">Høyst 11 tegn. Gjestene kan ikke svare på meldingen.</p>
+      <label>Melding<select id="malvalg">${Object.entries(MALER).map(([k, n]) => `<option value="${k}" ${k === malNaa ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+      ${Object.keys(MALER).map(k => `<label ${k === malNaa ? "" : "hidden"} data-mal="${k}">Tekst<textarea name="mal_${k}" rows="8">${esc(o.maler[k])}</textarea></label>`).join("")}
+      <div><p class="dempet">Trykk for å sette inn et felt:</p><div class="felt">${FELT.map(x => `<button type="button" data-felt="${x}">${x}</button>`).join("")}</div></div>
+      <div><p class="dempet">Slik ser den ut for gjesten:</p><div class="boble" id="forhand"></div><p class="dempet" id="smsinfo"></p></div></section>
+    <p class="feilmld" role="alert"></p><div><button class="knapp">Lagre oppsett</button></div></form></div>`;
+}
+const lesOppsett = f => { const v = Object.fromEntries(new FormData(f)), o = { maler: {} }; for (const k in v) k.startsWith("mal_") ? o.maler[k.slice(4)] = v[k].replace(/\r\n/g, "\n") : o[k] = v[k].trim(); o.prisNatt = +o.prisNatt; o.prisMnd = +o.prisMnd; return o; };
+function forhandsvis() {
+  const f = $("#oppsettForm"); if (!f) return;
+  const o = lesOppsett(f), t = flett(o.maler[malNaa], eksempelGjest(), o), u = ukjente(o.maler[malNaa]);
+  $("#forhand").textContent = t; $("#smsinfo").innerHTML = u.length ? `<span class="obs-tekst">Ukjent felt: ${u.map(x => esc(`{${x}}`)).join(", ")}</span>` : smsDeler(t);
+}
+
 /* ---------- Dialoger ---------- */
 function aapne(tittel, html) {
   $("#dlgInn").innerHTML = `<div class="dlg-topp"><h2>${tittel}</h2><button class="lukk" data-lukk>Lukk</button></div>${html}`;
@@ -371,7 +436,7 @@ function visBooking(id) {
     : `<p class="ikkeok">Koden har ikke nådd låsen</p>`;
   aapne(esc(b.navn), `<p>Hybel ${b.hybel}, ${lang(b.fra)} til ${lang(b.til)}${b.kurs ? `<br>${esc(b.kurs)}` : ""}<br>Telefon ${esc(b.tlf)}<br>${adr(b) ? esc(adr(b)) : `<span class="obs-tekst">Adresse mangler</span>`}<br>${prisTekst(b)}, betales av ${firma(b.firma) ? esc(firma(b.firma).navn) : "gjesten"}</p><p style="margin-top:.75rem"><button class="knapp lett" data-gjest="${id}">Endre opplysninger</button></p>
     <div class="blokk"><h3>Dørkode</h3><div class="kode" role="img" aria-label="Kode ${b.kode}">${[...b.kode].map(c => `<i>${c}</i>`).join("")}</div>${st}
-    ${ferdig ? "" : `<div class="rad" style="margin-top:.875rem">${b.laas === "feil" ? `<button class="knapp" data-igjen="${id}">Prøv igjen</button>` : `<button class="knapp" data-sms="${id}" ${b.laas === "ok" ? "" : "disabled"}>${b.sms ? "Send SMS på nytt" : "Send SMS"}</button>`}<button class="knapp lett" data-nykode="${id}" ${b.laas === "sender" ? "disabled" : ""}>Lag ny kode</button></div>`}</div>
+    ${ferdig ? "" : `<div class="rad" style="margin-top:.875rem">${b.laas === "feil" ? `<button class="knapp" data-igjen="${id}">Prøv igjen</button>` : `<button class="knapp" data-sms="${id}" ${b.laas === "ok" ? "" : "disabled"}>${b.sms ? "Send SMS på nytt" : "Send SMS"}</button>`}<button class="knapp lett" data-nykode="${id}" ${b.laas === "sender" ? "disabled" : ""}>Lag ny kode</button></div>`}${ferdig || !D.oppsett.ytter ? "" : `<p style="margin-top:.875rem">Ytterdør: <strong>${esc(D.oppsett.ytter)}</strong>${b.sms && b.fikkYtter !== D.oppsett.ytter ? `<br><span class="obs-tekst">Gjesten har ikke fått den nye koden</span>` : ""}</p>`}</div>
     ${ferdig ? "" : `<div class="blokk"><h3>Endre opphold</h3><form data-endre="${id}" style="margin-top:.5rem"><div class="to"><label>Fra<input type="date" name="fra" value="${b.fra}" required></label><label>Til<input type="date" name="til" value="${b.til}" required></label></div><p class="feilmld" role="alert"></p><div class="rad"><button class="knapp lett">Lagre datoer</button><button type="button" class="knapp fare" data-slutt="${id}">${b.fra <= iDag() ? "Avslutt i dag" : "Slett booking"}</button></div></form></div>`}
     ${n.length ? `<div class="blokk"><h3>Neste gjest</h3><p>${esc(n[0].navn)}, fra ${lang(n[0].fra)}</p></div>` : ""}${loggHtml(b.hybel)}`);
 }
@@ -387,7 +452,7 @@ const gjestFelt = b => `<label>Navn<input name="navn" required maxlength="60" va
     <label>Telefon<input name="tlf" type="tel" required maxlength="20" value="${esc(b.tlf)}" autocomplete="off"></label>
     ${adresseFelt(b, "", false)}
     <label>Kurs (valgfritt)<input name="kurs" list="kursliste" maxlength="60" value="${esc(b.kurs)}" autocomplete="off"></label><datalist id="kursliste">${KURS.map(k => `<option value="${k}">`).join("")}</datalist>`;
-const betalFelt = b => `<div class="to"><label>Betaling<select name="type"><option value="natt">Per natt</option><option value="mnd" ${b.type === "mnd" ? "selected" : ""}>Per måned</option></select></label><label>Pris i kroner<input name="pris" type="number" min="0" step="1" value="${b.pris ?? 700}" required></label></div>
+const betalFelt = b => `<div class="to"><label>Betaling<select name="type"><option value="natt">Per natt</option><option value="mnd" ${b.type === "mnd" ? "selected" : ""}>Per måned</option></select></label><label>Pris i kroner<input name="pris" type="number" min="0" step="1" value="${b.pris ?? D.oppsett.prisNatt}" required></label></div>
     <label>Hvem betaler?<select name="firma"><option value="0">Gjesten selv</option>${D.firmaer.map(f => `<option value="${f.id}" ${f.id === b.firma ? "selected" : ""}>${esc(f.navn)}</option>`).join("")}<option value="ny">Nytt firma …</option></select></label><div class="nyfirma" hidden></div>`;
 /* Åpent API, ingen nøkkel. Postadressen brukes når firmaet har en, ellers forretningsadressen. */
 const BRREG = "https://data.brreg.no/enhetsregisteret/api/enheter";
@@ -454,12 +519,17 @@ function nyBooking(h) {
     <p class="feilmld" role="alert"></p><button class="knapp">Lagre og lag dørkode</button></form>`);
 }
 
-function visSms(id) {
+function visSms(id, mal = "nb") {
   const b = finn(id);
-  aapne("Send SMS", `<form data-smsform="${id}"><p>Til ${esc(b.navn)}, ${esc(b.tlf)}</p><label>Melding<textarea name="tekst" rows="6" required>Hei ${esc(b.navn.split(" ")[0])}! Velkommen til Hybel ${b.hybel}, Eksempelveien 1, Tromsø.
-Dørkode: ${b.kode}
-Koden virker fra ${lang(b.fra)} kl. 15:00 til ${lang(b.til)} kl. 11:00.</textarea></label>
+  aapne("Send SMS", `<form data-smsform="${id}"><p>Til ${esc(b.navn)}, ${esc(b.tlf)}<br>Fra ${esc(D.oppsett.avsender)}</p>
+    <label>Melding<select name="mal">${Object.entries(MALER).map(([k, n]) => `<option value="${k}" ${k === mal ? "selected" : ""}>${n}</option>`).join("")}</select></label>
+    <label>Tekst<textarea name="tekst" rows="9" required>${esc(flett(D.oppsett.maler[mal], b))}</textarea></label>
+    <p class="dempet" id="smsteller">${smsDeler(flett(D.oppsett.maler[mal], b))}</p>
     <p class="dempet">I demoen blir ikke meldingen sendt på ordentlig.</p><div class="rad"><button class="knapp">Send SMS</button><button type="button" class="knapp lett" data-booking="${id}">Tilbake</button></div></form>`);
+}
+function visYtter() {
+  const l = manglerYtter(); if (!l.length) return;
+  aapne("Send ny ytterdørkode", `<p>Disse får SMS med den nye koden:</p><ul class="liste">${l.map(b => `<li><span class="hva">${esc(b.navn)}, Hybel ${b.hybel}</span></li>`).join("")}</ul><p class="dempet" style="margin:.75rem 0">Eksempel:</p><div class="boble">${esc(flett(D.oppsett.maler.kode, l[0]))}</div><p style="margin-top:1.25rem"><button class="knapp" data-ytteralle>Send til ${l.length === 1 ? "1 gjest" : l.length + " gjester"}</button></p>`);
 }
 
 /* Etterligner tiden det tar før låsen bekrefter koden. */
@@ -477,14 +547,17 @@ function leggPaaLaas(id) {
 /* ---------- Hendelser ---------- */
 document.addEventListener("click", e => {
   const k = e.target.closest("button"); if (!k) return; const d = k.dataset;
-  if (d.vis) { vis = d.vis; tegn(); scrollTo(0, 0); }
+  if (d.vis) { if ($("#oppsettForm")?.dataset.endret && !confirm("Endringene i oppsettet er ikke lagret. Vil du forlate siden likevel?")) return; vis = d.vis; tegn(); scrollTo(0, 0); }
   else if (k.id === "ny") nyBooking();
-  else if (k.id === "nullstill") { D = startdata(); vis = "oversikt"; tegn(); toast("Demoen er startet på nytt"); }
+  else if (k.id === "nullstill") { D = startdata(); vis = "oversikt"; malNaa = "nb"; tegn(); toast("Demoen er startet på nytt"); }
   else if (k.id === "csv") lastNed();
   else if (k.id === "pdf") print();
   else if ("lukk" in d) $("#dlg").close();
   else if (d.kal) { kalFra = d.kal === "0" ? pluss(iDag(), -3) : pluss(kalFra, +d.kal); tegn(); }
   else if (d.treff) brregVelg(k);
+  else if (d.felt) { const t = $(`[name=mal_${malNaa}]`); if (!t.dataset.brukt) { t.selectionStart = t.value.length; t.dataset.brukt = "1"; } $("#oppsettForm").dataset.endret = "1"; t.setRangeText(`{${d.felt}}`, t.selectionStart, t.selectionEnd, "end"); t.focus(); forhandsvis(); }
+  else if ("ytteralle" in d) { const l = manglerYtter(); for (const b of l) { b.fikkYtter = D.oppsett.ytter; loggfor(b.hybel, `SMS med ny ytterdørkode sendt til ${b.navn}`); } $("#dlg").close(); tegn(); toast(`Sendt til ${l.length === 1 ? "1 gjest" : l.length + " gjester"} (bare på liksom i demoen)`); }
+  else if ("ytter" in d) visYtter();
   else if (d.firma) visFirma(+d.firma);
   else if (d.gjest) endreGjest(+d.gjest);
   else if (d.hybel) visHybel(+d.hybel);
@@ -503,8 +576,12 @@ document.addEventListener("click", e => {
   }
 });
 document.addEventListener("change", e => { if (e.target.id === "fMnd") { fMnd = e.target.value; tegn(); }
+  if (e.target.id === "malvalg") { malNaa = e.target.value; document.querySelectorAll("[data-mal]").forEach(x => x.hidden = x.dataset.mal !== malNaa); forhandsvis(); }
+  if (e.target.name === "mal") { const f = e.target.form, t = flett(D.oppsett.maler[e.target.value], finn(+f.dataset.smsform)); f.elements.tekst.value = t; $("#smsteller").textContent = smsDeler(t); }
+  if (e.target.name === "type" && e.target.form.id === "nyForm") e.target.form.elements.pris.value = e.target.value === "mnd" ? D.oppsett.prisMnd : D.oppsett.prisNatt;
   if (e.target.name === "firma") { const n = e.target.form.querySelector(".nyfirma"), ny = e.target.value === "ny"; n.hidden = !ny; n.innerHTML = ny ? firmaFelt({}) : ""; } });
-document.addEventListener("input", e => { if (/postnr$/.test(e.target.name)) hentSted(e.target); if ("brreg" in e.target.dataset) { clearTimeout(brregT); brregNr++; brregT = setTimeout(brregSok, 350, e.target); } });
+document.addEventListener("input", e => { if (e.target.form?.id === "oppsettForm") { if (e.target.name) e.target.form.dataset.endret = "1"; forhandsvis(); } if (e.target.name === "tekst") $("#smsteller").textContent = smsDeler(e.target.value); if (/postnr$/.test(e.target.name)) hentSted(e.target); if ("brreg" in e.target.dataset) { clearTimeout(brregT); brregNr++; brregT = setTimeout(brregSok, 350, e.target); } });
+document.addEventListener("focusin", e => { if (e.target.name?.startsWith("mal_")) e.target.dataset.brukt = "1"; });
 document.addEventListener("keydown", e => { if (e.key === "Enter" && "brreg" in e.target.dataset) { e.preventDefault(); clearTimeout(brregT); brregSok(e.target); } });
 document.addEventListener("submit", e => {
   e.preventDefault(); const s = e.target, v = Object.fromEntries(new FormData(s)), feil = t => { s.querySelector(".feilmld").textContent = t; };
@@ -516,7 +593,13 @@ document.addEventListener("submit", e => {
   const gjestfeil = () => !v.navn.trim() ? "Skriv inn navnet på gjesten." : v.tlf.replace(/\D/g, "").length < 8 ? "Telefonnummeret må ha minst 8 sifre." : "";
   const gjest = () => ({ navn: v.navn.trim(), tlf: v.tlf.trim(), adresse: v.adresse.trim(), postnr: v.postnr.trim(), sted: v.sted.trim(), kurs: v.kurs.trim(), type: v.type, pris: +v.pris });
   const velgFirma = () => v.firma === "ny" ? lagreFirma(v) : { id: +v.firma };
-  if (s.dataset.firmaform) {
+  if (s.id === "oppsettForm") {
+    const o = lesOppsett(s), u = Object.keys(MALER).find(k => ukjente(o.maler[k]).length);
+    if (u) return feil(`«${MALER[u]}» har et ukjent felt: {${ukjente(o.maler[u])[0]}}. Bruk feltene i lista.`);
+    if (!/^[A-Za-z0-9 ]+$/.test(o.avsender)) return feil("Avsendernavnet kan bare ha bokstavene A til Z, tall og mellomrom.");
+    feil(""); D.oppsett = o; delete s.dataset.endret; lagre();
+    const n = manglerYtter().length; toast(n ? `Lagret. ${n === 1 ? "1 gjest" : n + " gjester"} må få ny ytterdørkode` : "Oppsettet er lagret");
+  } else if (s.dataset.firmaform) {
     const x = lagreFirma(v, +s.dataset.firmaform); if (x.feil) return feil(x.feil);
     $("#dlg").close(); tegn(); toast("Firmaet er lagret");
   } else if (s.dataset.gjestform) {
@@ -533,7 +616,9 @@ document.addEventListener("submit", e => {
     const b = finn(+s.dataset.endre), f = datofeil(b.hybel, b.id); if (f) return feil(f);
     b.fra = v.fra; b.til = v.til; loggfor(b.hybel, `Oppholdet til ${b.navn} endret til ${kort(b.fra)}–${kort(b.til)}`); tegn(); visBooking(b.id); toast("Datoene er lagret, og koden følger med");
   } else if (s.dataset.smsform) {
-    const b = finn(+s.dataset.smsform); b.sms = true; loggfor(b.hybel, `SMS med dørkode sendt til ${b.navn}`); tegn(); visBooking(b.id); toast("SMS sendt (bare på liksom i demoen)");
+    const b = finn(+s.dataset.smsform); if (v.mal === "nb" || v.mal === "en") b.sms = true;
+    if (D.oppsett.ytter && v.tekst.includes(D.oppsett.ytter)) b.fikkYtter = D.oppsett.ytter;
+    loggfor(b.hybel, `SMS sendt til ${b.navn}: ${MALER[v.mal].toLowerCase()}`); tegn(); visBooking(b.id); toast("SMS sendt (bare på liksom i demoen)");
   }
 });
 $("#dlg").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
