@@ -105,8 +105,13 @@ th,td{text-align:left;padding:.875rem 1rem;border-top:1px solid var(--strek);ver
 thead th{border-top:0;color:var(--dempet);font-weight:500;font-size:.9375rem}
 .tall{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .betaler th,.betaler td{background:#eceef1;font-weight:700}
-.betaler .dempet{font-weight:400}
+.betaler .dempet,.betaler .obs-tekst{font-weight:400}
 tfoot td{font-weight:700;font-size:1.125rem}
+
+.kort{list-style:none;padding:0;margin:1.25rem 0;background:var(--hvit);border-radius:.75rem}
+.kort li{display:flex;gap:1rem;justify-content:space-between;align-items:start;padding:1.125rem 1.25rem;border-top:1px solid var(--strek)}
+.kort li:first-child{border-top:0}
+.kort p{overflow-wrap:anywhere}
 
 /* Dialog */
 dialog{border:0;padding:0;border-radius:.875rem;width:min(34rem,calc(100vw - 1.5rem));max-height:calc(100dvh - 2rem);color:var(--blekk);background:var(--hvit)}
@@ -118,6 +123,9 @@ label{display:block;font-weight:500;font-size:.9375rem}
 input,select,textarea{width:100%;min-width:0;border:1px solid #7f8896;border-radius:.375rem;padding:.6875rem .75rem;background:var(--hvit);margin-top:.3125rem;font-size:1rem}
 .to{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.875rem}
 form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.to.smal{grid-template-columns:7rem minmax(0,1fr)}
+.nyfirma{display:grid;gap:1rem;border-left:3px solid var(--nord);padding-left:1rem}
+.nyfirma[hidden]{display:none}
 .feilmld{color:var(--rod);font-weight:600}
 .feilmld:empty{display:none}
 .kode{display:flex;gap:.375rem;margin:.625rem 0 .5rem}
@@ -143,7 +151,7 @@ form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
   .innhold,.side{padding-left:1rem;padding-right:1rem}
   .hybel{grid-template-columns:2.25rem minmax(0,1fr) auto;padding:1rem;gap:.125rem .75rem}
   .meny{position:fixed;inset:auto 0 0;background:var(--hvit);box-shadow:0 -8px 24px -12px rgba(0,0,0,.3);padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom));z-index:5}
-  .meny button{flex:1;padding:.75rem .25rem;color:var(--dempet)}
+  .meny button{flex:1;padding:.75rem .125rem;color:var(--dempet);font-size:.9375rem}
   .meny button:hover{color:var(--blekk)}
   .meny button[aria-current=page]{background:var(--mint);color:var(--nord-m)}
   .topp{padding:.75rem 1rem}
@@ -160,6 +168,7 @@ form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
     <button data-vis="oversikt">Oversikt</button>
     <button data-vis="kalender">Kalender</button>
     <button data-vis="faktura">Faktura</button>
+    <button data-vis="firmaer">Firmaer</button>
   </nav>
   <button class="knapp" id="ny">Ny booking</button>
 </div></header>
@@ -169,7 +178,7 @@ form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
 
 <script>
 "use strict";
-const LAGER = "hybel-demo-v2", $ = s => document.querySelector(s);
+const LAGER = "hybel-demo-v3", $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* Datoer er alltid tekst (ÅÅÅÅ-MM-DD), regnet i UTC, så ingen dag kan forskyves av tidssone. */
@@ -189,16 +198,16 @@ const naa = () => { const d = new Date(); return iDag() + " " + to2(d.getHours()
 function startdata() {
   const t = iDag(); let id = 0;
   const b = (hybel, navn, tlf, fra, til, type, pris, kode, ekstra) =>
-    ({ id: ++id, hybel, navn, tlf, fra: pluss(t, fra), til: pluss(t, til), type, pris, kode, laas: "ok", sms: true, faktura: "", kurs: "", ...ekstra });
+    ({ id: ++id, hybel, navn, tlf, fra: pluss(t, fra), til: pluss(t, til), type, pris, kode, laas: "ok", sms: true, firma: 0, kurs: "", adresse: `Eksempelgata ${id * 3}`, postnr: "0000", sted: "Eksempelby", ...ekstra });
   const bookinger = [
     b(1, "Jonas Eriksen", "000 00 101", -52, 68, "mnd", 9500, "004817", { kurs: "Yrkessjåfør grunnutdanning" }),
-    b(2, "Marta Kowalska", "000 00 102", -6, 8, "natt", 650, "007362", { kurs: "Yrkessjåfør etterutdanning", faktura: "Eksempel Transport AS" }),
-    b(2, "Pawel Nowak", "000 00 103", 10, 24, "natt", 650, "002951", { kurs: "Lastebil med henger", faktura: "Eksempel Transport AS", sms: false }),
-    b(3, "Sara Lindqvist", "000 00 104", -20, -3, "natt", 700, "006148", { kurs: "Lastebil", faktura: "Eksempel Transport AS" }),
-    b(3, "Henrik Moen", "000 00 105", 2, 9, "natt", 700, "009274", { kurs: "Lett lastebil", sms: false }),
+    b(2, "Marta Kowalska", "000 00 102", -6, 8, "natt", 650, "007362", { kurs: "Yrkessjåfør etterutdanning", firma: 1 }),
+    b(2, "Pawel Nowak", "000 00 103", 10, 24, "natt", 650, "002951", { kurs: "Lastebil med henger", firma: 1, sms: false }),
+    b(3, "Sara Lindqvist", "000 00 104", -20, -3, "natt", 700, "006148", { kurs: "Lastebil", firma: 1 }),
+    b(3, "Henrik Moen", "000 00 105", 2, 9, "natt", 700, "009274", { kurs: "Lett lastebil", adresse: "", postnr: "", sted: "", sms: false }),
     b(4, "Amina Yusuf", "000 00 106", -95, 87, "mnd", 9200, "003586", { kurs: "Yrkessjåfør grunnutdanning" }),
-    b(5, "Tomas Berg", "000 00 107", 0, 5, "natt", 750, "008439", { kurs: "Yrkessjåfør etterutdanning", faktura: "Demo Bygg AS", laas: "feil", sms: false }),
-    b(6, "Liv Karlsen", "000 00 108", -33, -12, "natt", 700, "005723", { kurs: "Lastebil", faktura: "Demo Bygg AS" }),
+    b(5, "Tomas Berg", "000 00 107", 0, 5, "natt", 750, "008439", { kurs: "Yrkessjåfør etterutdanning", firma: 2, laas: "feil", sms: false }),
+    b(6, "Liv Karlsen", "000 00 108", -33, -12, "natt", 700, "005723", { kurs: "Lastebil", firma: 2 }),
   ];
   const logg = [];
   const l = (hybel, dag, kl, tekst) => logg.push({ hybel, t: pluss(t, dag) + " " + kl, tekst });
@@ -214,10 +223,17 @@ function startdata() {
     }
     if (netter(t, x.til) <= 0) l(x.hybel, netter(t, x.til), "11:00", `Koden til ${x.navn} sluttet å virke`);
   }
-  return { bookinger, logg, nesteId: id + 1, antall: 6, dag: t };
+  const firmaer = [
+    { id: 1, navn: "Eksempel Transport AS", orgnr: "000000001", adresse: "Prøveveien 10", postnr: "0000", sted: "Eksempelby", epost: "faktura@transport.example" },
+    { id: 2, navn: "Demo Bygg AS", orgnr: "000000002", adresse: "Prøveveien 22", postnr: "0000", sted: "Eksempelby", epost: "faktura@bygg.example" },
+  ];
+  return { bookinger, logg, firmaer, nesteFirma: 3, nesteId: id + 1, antall: 6, dag: t };
 }
 const KURS = ["Yrkessjåfør grunnutdanning", "Yrkessjåfør etterutdanning", "Lastebil", "Lastebil med henger", "Lett lastebil", "Personbil"];
-const betaler = b => b.faktura || b.navn;
+const firma = id => D.firmaer.find(f => f.id === id);
+const betaler = b => firma(b.firma) || b;
+const adr = x => [x.adresse, [x.postnr, x.sted].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+const orgnr = n => n.replace(/(\d{3})(?=\d)/g, "$1 ");
 let D;
 function lagre() { try { localStorage.setItem(LAGER, JSON.stringify(D)); } catch {} }
 try { D = JSON.parse(localStorage.getItem(LAGER)); } catch {}
@@ -238,7 +254,7 @@ function toast(s) { const e = $("#toast"); const d = $("#dlg"); (d.open ? d : do
 /* ---------- Sider ---------- */
 function tegn() {
   document.querySelectorAll("[data-vis]").forEach(k => k.dataset.vis === vis ? k.setAttribute("aria-current", "page") : k.removeAttribute("aria-current"));
-  $("#main").innerHTML = { oversikt, kalender, faktura }[vis]();
+  $("#main").innerHTML = { oversikt, kalender, faktura, firmaer }[vis]();
   lagre();
 }
 
@@ -292,11 +308,10 @@ function linjer(m) {
     return { b, f, t, n, iMnd, sum: Math.round(b.type === "mnd" ? b.pris * n / iMnd : b.pris * n) };
   }).sort((x, y) => x.b.hybel - y.b.hybel || (x.f < y.f ? -1 : 1));
 }
-/* Samme firma skrevet med ulik stor/liten bokstav regnes som ett. */
 function grupper(m) {
   const g = new Map();
-  for (const x of linjer(m)) { const n = betaler(x.b), k = (x.b.faktura ? "f:" + n.toLowerCase() : "g:" + x.b.id); if (!g.has(k)) g.set(k, { navn: n, firma: !!x.b.faktura, l: [] }); g.get(k).l.push(x); }
-  return [...g.values()].map(x => ({ ...x, sum: x.l.reduce((s, y) => s + y.sum, 0) })).sort((a, b) => b.firma - a.firma || a.navn.localeCompare(b.navn, "nb"));
+  for (const x of linjer(m)) { const f = firma(x.b.firma), k = f ? "f" + f.id : "g" + x.b.id; if (!g.has(k)) g.set(k, { hvem: f || x.b, firma: !!f, l: [] }); g.get(k).l.push(x); }
+  return [...g.values()].map(x => ({ ...x, sum: x.l.reduce((s, y) => s + y.sum, 0) })).sort((a, b) => b.firma - a.firma || a.hvem.navn.localeCompare(b.hvem.navn, "nb"));
 }
 function faktura() {
   const g = grupper(fMnd), l = g.flatMap(x => x.l), valg = [];
@@ -305,17 +320,24 @@ function faktura() {
     <div class="rad ikkeprint" style="margin-top:1rem;align-items:end"><label style="flex:0 1 14rem">Måned<select id="fMnd">${valg.map(v => `<option value="${v}" ${v === fMnd ? "selected" : ""}>${mndNavn(v)}</option>`).join("")}</select></label>
     <button class="knapp" id="csv" ${l.length ? "" : "disabled"}>Last ned til Excel</button><button class="knapp lett" id="pdf" ${l.length ? "" : "disabled"}>Skriv ut eller lagre PDF</button></div>
     ${l.length ? `<div class="tabell"><table><thead><tr><th>Gjest</th><th>Kurs</th><th>Hybel</th><th>Periode</th><th class="tall">Netter</th><th class="tall">Pris</th><th class="tall">Beløp</th></tr></thead>
-    ${g.map(f => `<tbody><tr class="betaler"><th colspan="6" scope="rowgroup">${esc(f.navn)}${f.firma ? "" : ` <span class="dempet">betaler selv</span>`}</th><td class="tall">${kr(f.sum)}</td></tr>${f.l.map(x => `<tr><td>${esc(x.b.navn)}</td><td>${esc(x.b.kurs)}</td><td>${x.b.hybel}</td><td>${kort(x.f)} til ${kort(x.t)}</td><td class="tall">${x.b.type === "mnd" ? `${x.n} av ${x.iMnd}` : x.n}</td><td class="tall">${prisTekst(x.b)}</td><td class="tall">${kr(x.sum)}</td></tr>`).join("")}</tbody>`).join("")}
+    ${g.map(f => `<tbody><tr class="betaler"><th colspan="6" scope="rowgroup">${esc(f.hvem.navn)}${f.firma ? "" : ` <span class="dempet">betaler selv</span>`}<br><span class="dempet">${f.firma ? "Org.nr. " + orgnr(f.hvem.orgnr) + ", " : ""}${adr(f.hvem) ? esc(adr(f.hvem)) : `<span class="obs-tekst">Adresse mangler</span>`}${f.hvem.epost ? "<br>" + esc(f.hvem.epost) : ""}</span></th><td class="tall">${kr(f.sum)}</td></tr>${f.l.map(x => `<tr><td>${esc(x.b.navn)}</td><td>${esc(x.b.kurs)}</td><td>${x.b.hybel}</td><td>${kort(x.f)} til ${kort(x.t)}</td><td class="tall">${x.b.type === "mnd" ? `${x.n} av ${x.iMnd}` : x.n}</td><td class="tall">${prisTekst(x.b)}</td><td class="tall">${kr(x.sum)}</td></tr>`).join("")}</tbody>`).join("")}
     <tfoot><tr><td colspan="6">Sum for måneden</td><td class="tall">${kr(l.reduce((s, x) => s + x.sum, 0))}</td></tr></tfoot></table></div>
     <p class="dempet">Tallene gjelder hele måneden, også netter som ikke er brukt ennå. Går et opphold over to måneder, deles det mellom dem.</p>` : `<p style="margin-top:1.5rem">Ingen opphold i ${mndNavn(fMnd).toLowerCase()}.</p>`}</div>`;
 }
 function lastNed() {
   const trygg = s => { s = String(s); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
-  const r = [["Faktureres","Gjest","Kurs","Hybel","Fra","Til","Netter","Pristype","Pris","Beløp"], ...grupper(fMnd).flatMap(g => g.l.map(x => [g.navn, x.b.navn, x.b.kurs, x.b.hybel, lang(x.f), lang(x.t), x.n, x.b.type === "mnd" ? "Per måned" : "Per natt", x.b.pris, x.sum]))];
+  const r = [["Faktureres","Org.nr.","Adresse","Postnr.","Sted","E-post","Gjest","Kurs","Hybel","Fra","Til","Netter","Pristype","Pris","Beløp"], ...grupper(fMnd).flatMap(g => g.l.map(x => [g.hvem.navn, g.firma ? g.hvem.orgnr : "", g.hvem.adresse, g.hvem.postnr, g.hvem.sted, g.hvem.epost || "", x.b.navn, x.b.kurs, x.b.hybel, lang(x.f), lang(x.t), x.n, x.b.type === "mnd" ? "Per måned" : "Per natt", x.b.pris, x.sum]))];
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["\ufeff" + r.map(k => k.map(trygg).join(";")).join("\r\n")], { type: "text/csv" }));
   a.download = `fakturagrunnlag-${fMnd}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   toast("Fakturagrunnlaget er lastet ned");
+}
+
+function firmaer() {
+  const l = [...D.firmaer].sort((a, b) => a.navn.localeCompare(b.navn, "nb"));
+  return `<div class="side"><div class="rad"><h2 style="margin-right:auto">Firmaer</h2><button class="knapp" data-firma="0">Nytt firma</button></div>
+    ${l.length ? `<ul class="kort">${l.map(f => { const n = D.bookinger.filter(b => b.firma === f.id).length; return `<li><div><h3>${esc(f.navn)}</h3><p>Org.nr. ${orgnr(f.orgnr)}<br>${esc(adr(f))}${f.epost ? "<br>" + esc(f.epost) : ""}</p><p class="dempet">${n === 1 ? "1 booking" : n + " bookinger"}</p></div><button class="knapp lett" data-firma="${f.id}">Endre</button></li>`; }).join("")}</ul>`
+      : `<p style="margin-top:1rem">Ingen firmaer ennå. Legg inn arbeidsgivere som skal ha faktura.</p>`}</div>`;
 }
 
 /* ---------- Dialoger ---------- */
@@ -340,22 +362,44 @@ function visBooking(id) {
     : b.laas === "ok" ? `<p class="ok">Koden er på låsen</p>`
     : b.laas === "sender" ? `<p>Legger koden på låsen …</p>`
     : `<p class="ikkeok">Koden har ikke nådd låsen</p>`;
-  aapne(esc(b.navn), `<p>Hybel ${b.hybel}, ${lang(b.fra)} til ${lang(b.til)}${b.kurs ? `<br>${esc(b.kurs)}` : ""}<br>Telefon ${esc(b.tlf)}<br>${prisTekst(b)}${b.faktura ? `, faktureres ${esc(b.faktura)}` : ""}</p>
+  aapne(esc(b.navn), `<p>Hybel ${b.hybel}, ${lang(b.fra)} til ${lang(b.til)}${b.kurs ? `<br>${esc(b.kurs)}` : ""}<br>Telefon ${esc(b.tlf)}<br>${adr(b) ? esc(adr(b)) : `<span class="obs-tekst">Adresse mangler</span>`}<br>${prisTekst(b)}, betales av ${firma(b.firma) ? esc(firma(b.firma).navn) : "gjesten"}</p><p style="margin-top:.75rem"><button class="knapp lett" data-gjest="${id}">Endre opplysninger</button></p>
     <div class="blokk"><h3>Dørkode</h3><div class="kode" role="img" aria-label="Kode ${b.kode}">${[...b.kode].map(c => `<i>${c}</i>`).join("")}</div>${st}
     ${ferdig ? "" : `<div class="rad" style="margin-top:.875rem">${b.laas === "feil" ? `<button class="knapp" data-igjen="${id}">Prøv igjen</button>` : `<button class="knapp" data-sms="${id}" ${b.laas === "ok" ? "" : "disabled"}>${b.sms ? "Send SMS på nytt" : "Send SMS"}</button>`}<button class="knapp lett" data-nykode="${id}" ${b.laas === "sender" ? "disabled" : ""}>Lag ny kode</button></div>`}</div>
     ${ferdig ? "" : `<div class="blokk"><h3>Endre opphold</h3><form data-endre="${id}" style="margin-top:.5rem"><div class="to"><label>Fra<input type="date" name="fra" value="${b.fra}" required></label><label>Til<input type="date" name="til" value="${b.til}" required></label></div><p class="feilmld" role="alert"></p><div class="rad"><button class="knapp lett">Lagre datoer</button><button type="button" class="knapp fare" data-slutt="${id}">${b.fra <= iDag() ? "Avslutt i dag" : "Slett booking"}</button></div></form></div>`}
     ${n.length ? `<div class="blokk"><h3>Neste gjest</h3><p>${esc(n[0].navn)}, fra ${lang(n[0].fra)}</p></div>` : ""}${loggHtml(b.hybel)}`);
 }
 
+const adresseFelt = (x, p, krav) => `<label>Adresse${krav ? "" : " (valgfritt)"}<input name="${p}adresse" maxlength="80" value="${esc(x.adresse)}" ${krav ? "required" : ""} autocomplete="off"></label>
+    <div class="to smal"><label>Postnr.<input name="${p}postnr" inputmode="numeric" maxlength="10" value="${esc(x.postnr)}" ${krav ? "required" : ""} autocomplete="off"></label><label>Sted<input name="${p}sted" maxlength="40" value="${esc(x.sted)}" ${krav ? "required" : ""} autocomplete="off"></label></div>`;
+const firmaFelt = f => `<label>Firmanavn<input name="fnavn" required maxlength="60" value="${esc(f.navn)}" autocomplete="off"></label>
+    <label>Org.nr.<input name="forgnr" required inputmode="numeric" maxlength="12" value="${esc(f.orgnr ? orgnr(f.orgnr) : "")}" autocomplete="off"></label>${adresseFelt(f, "f", true)}
+    <label>E-post for faktura (valgfritt)<input name="fepost" type="email" maxlength="80" value="${esc(f.epost)}" autocomplete="off"></label>`;
+/* Gjest, kurs og betaling: likt i ny booking og når opplysningene endres. */
+const gjestFelt = b => `<label>Navn<input name="navn" required maxlength="60" value="${esc(b.navn)}" autocomplete="off"></label>
+    <label>Telefon<input name="tlf" type="tel" required maxlength="20" value="${esc(b.tlf)}" autocomplete="off"></label>
+    ${adresseFelt(b, "", false)}
+    <label>Kurs (valgfritt)<input name="kurs" list="kursliste" maxlength="60" value="${esc(b.kurs)}" autocomplete="off"></label><datalist id="kursliste">${KURS.map(k => `<option value="${k}">`).join("")}</datalist>`;
+const betalFelt = b => `<div class="to"><label>Betaling<select name="type"><option value="natt">Per natt</option><option value="mnd" ${b.type === "mnd" ? "selected" : ""}>Per måned</option></select></label><label>Pris i kroner<input name="pris" type="number" min="0" step="1" value="${b.pris ?? 700}" required></label></div>
+    <label>Hvem betaler?<select name="firma"><option value="0">Gjesten selv</option>${D.firmaer.map(f => `<option value="${f.id}" ${f.id === b.firma ? "selected" : ""}>${esc(f.navn)}</option>`).join("")}<option value="ny">Nytt firma …</option></select></label><div class="nyfirma" hidden></div>`;
+/* Leser firmafeltene. Gir { feil } eller { id }. */
+function lagreFirma(v, id) {
+  const nr = v.forgnr.replace(/\s/g, ""), navn = v.fnavn.trim();
+  if (!navn) return { feil: "Skriv inn firmanavnet." };
+  if (!/^\d{9}$/.test(nr)) return { feil: "Org.nr. må ha 9 sifre." };
+  const lik = D.firmaer.find(f => f.orgnr === nr && f.id !== id);
+  if (lik) return { feil: `${lik.navn} er allerede registrert med dette org.nr.` };
+  const f = { id: id || D.nesteFirma++, navn, orgnr: nr, adresse: v.fadresse.trim(), postnr: v.fpostnr.trim(), sted: v.fsted.trim(), epost: v.fepost.trim() };
+  if (id) Object.assign(firma(id), f); else D.firmaer.push(f);
+  return { id: f.id };
+}
+function visFirma(id) { aapne(id ? "Endre firma" : "Nytt firma", `<form data-firmaform="${id}">${firmaFelt(firma(id) || {})}<p class="feilmld" role="alert"></p><button class="knapp">Lagre firma</button></form>`); }
+function endreGjest(id) { const b = finn(id); aapne("Endre opplysninger", `<form data-gjestform="${id}">${gjestFelt(b)}${betalFelt(b)}<p class="feilmld" role="alert"></p><div class="rad"><button class="knapp">Lagre opplysninger</button><button type="button" class="knapp lett" data-booking="${id}">Tilbake</button></div></form>`); }
+
 function nyBooking(h) {
   const f = h || [...Array(D.antall)].map((_, i) => i + 1).find(x => !naaBor(x)) || 1;
   aapne("Ny booking", `<form id="nyForm"><label>Hybel<select name="hybel">${[...Array(D.antall)].map((_, i) => `<option value="${i+1}" ${i + 1 === f ? "selected" : ""}>Hybel ${i+1}</option>`).join("")}</select></label>
-    <label>Navn<input name="navn" required maxlength="60" autocomplete="off"></label>
-    <label>Telefon<input name="tlf" type="tel" required maxlength="20" autocomplete="off"></label>
-    <label>Kurs (valgfritt)<input name="kurs" list="kursliste" maxlength="60" autocomplete="off"></label><datalist id="kursliste">${KURS.map(k => `<option value="${k}">`).join("")}</datalist>
     <div class="to"><label>Fra<input type="date" name="fra" value="${iDag()}" required></label><label>Til<input type="date" name="til" value="${pluss(iDag(), 1)}" required></label></div>
-    <div class="to"><label>Betaling<select name="type"><option value="natt">Per natt</option><option value="mnd">Per måned</option></select></label><label>Pris i kroner<input name="pris" type="number" min="0" step="1" value="700" required></label></div>
-    <label>Arbeidsgiver som skal faktureres (valgfritt)<input name="faktura" list="firmaer" maxlength="60" placeholder="Tomt: gjesten betaler" autocomplete="off"></label><datalist id="firmaer">${[...new Set(D.bookinger.map(b => b.faktura).filter(Boolean))].map(f => `<option value="${esc(f)}">`).join("")}</datalist>
+    ${gjestFelt({})}${betalFelt({})}
     <p class="feilmld" role="alert"></p><button class="knapp">Lagre og lag dørkode</button></form>`);
 }
 
@@ -389,6 +433,8 @@ document.addEventListener("click", e => {
   else if (k.id === "pdf") print();
   else if ("lukk" in d) $("#dlg").close();
   else if (d.kal) { kalFra = d.kal === "0" ? pluss(iDag(), -3) : pluss(kalFra, +d.kal); tegn(); }
+  else if (d.firma) visFirma(+d.firma);
+  else if (d.gjest) endreGjest(+d.gjest);
   else if (d.hybel) visHybel(+d.hybel);
   else if (d.booking) visBooking(+d.booking);
   else if (d.nyi) nyBooking(+d.nyi);
@@ -404,7 +450,8 @@ document.addEventListener("click", e => {
     $("#dlg").close(); tegn();
   }
 });
-document.addEventListener("change", e => { if (e.target.id === "fMnd") { fMnd = e.target.value; tegn(); } });
+document.addEventListener("change", e => { if (e.target.id === "fMnd") { fMnd = e.target.value; tegn(); }
+  if (e.target.name === "firma") { const n = e.target.form.querySelector(".nyfirma"), ny = e.target.value === "ny"; n.hidden = !ny; n.innerHTML = ny ? firmaFelt({}) : ""; } });
 document.addEventListener("submit", e => {
   e.preventDefault(); const s = e.target, v = Object.fromEntries(new FormData(s)), feil = t => { s.querySelector(".feilmld").textContent = t; };
   const datofeil = (h, unntatt) => {
@@ -412,10 +459,21 @@ document.addEventListener("submit", e => {
     const x = krasj(h, v.fra, v.til, unntatt);
     return x ? `Hybel ${h} er opptatt av ${x.navn} fra ${lang(x.fra)} til ${lang(x.til)}. Velg andre datoer eller en annen hybel.` : "";
   };
-  if (s.id === "nyForm") {
-    const h = +v.hybel, f = !v.navn.trim() ? "Skriv inn navnet på gjesten." : v.tlf.replace(/\D/g, "").length < 8 ? "Telefonnummeret må ha minst 8 sifre." : datofeil(h);
+  const gjestfeil = () => !v.navn.trim() ? "Skriv inn navnet på gjesten." : v.tlf.replace(/\D/g, "").length < 8 ? "Telefonnummeret må ha minst 8 sifre." : "";
+  const gjest = () => ({ navn: v.navn.trim(), tlf: v.tlf.trim(), adresse: v.adresse.trim(), postnr: v.postnr.trim(), sted: v.sted.trim(), kurs: v.kurs.trim(), type: v.type, pris: +v.pris });
+  const velgFirma = () => v.firma === "ny" ? lagreFirma(v) : { id: +v.firma };
+  if (s.dataset.firmaform) {
+    const x = lagreFirma(v, +s.dataset.firmaform); if (x.feil) return feil(x.feil);
+    $("#dlg").close(); tegn(); toast("Firmaet er lagret");
+  } else if (s.dataset.gjestform) {
+    const f = gjestfeil(); if (f) return feil(f);
+    const x = velgFirma(); if (x.feil) return feil(x.feil);
+    const b = finn(+s.dataset.gjestform); Object.assign(b, gjest(), { firma: x.id }); loggfor(b.hybel, `Opplysningene til ${b.navn} endret`); tegn(); visBooking(b.id); toast("Opplysningene er lagret");
+  } else if (s.id === "nyForm") {
+    const h = +v.hybel, f = gjestfeil() || datofeil(h);
     if (f) return feil(f);
-    const b = { id: D.nesteId++, hybel: h, navn: v.navn.trim(), tlf: v.tlf.trim(), fra: v.fra, til: v.til, type: v.type, pris: +v.pris, faktura: v.faktura.trim(), kurs: v.kurs.trim(), kode: nyKode(), laas: "sender", sms: false };
+    const x = velgFirma(); if (x.feil) return feil(x.feil);
+    const b = { id: D.nesteId++, hybel: h, ...gjest(), fra: v.fra, til: v.til, firma: x.id, kode: nyKode(), laas: "sender", sms: false };
     D.bookinger.push(b); loggfor(h, `Booking opprettet for ${b.navn}`); leggPaaLaas(b.id);
   } else if (s.dataset.endre) {
     const b = finn(+s.dataset.endre), f = datofeil(b.hybel, b.id); if (f) return feil(f);
