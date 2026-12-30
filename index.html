@@ -5,125 +5,155 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Hybler – demo</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2317395c'/><rect x='4' y='4' width='8' height='8' fill='%23ffc94d'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2314223d'/><rect x='4' y='4' width='8' height='8' fill='%238ccabf'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --natt:#17395c; --fjord:#2b5d8c; --sno:#eaf1f7; --hvit:#fff;
-  --lys:#ffc94d; --blekk:#12283f; --dempet:#4d6478; --strek:#c5d4e1; --rod:#b3261e; --gronn:#1d6b4a;
+  --natt:#14223d; --blekk:#17263c; --dempet:#5a6b80; --is:#f3f6f9; --hvit:#fff; --strek:#e0e7ee;
+  --nord:#0b6e63; --nord-m:#095a51; --mint:#d6ede7; --rav:#a34a12; --rav-l:#fdeadb; --rod:#ad2b2b;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--sno);color:var(--blekk);font:400 1rem/1.5 "Schibsted Grotesk",system-ui,sans-serif;padding-bottom:5.5rem}
+body{margin:0;background:var(--is);color:var(--blekk);font:400 1rem/1.5 "Albert Sans",system-ui,sans-serif;padding-bottom:6rem;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
-h2{font-size:1.375rem;line-height:1.25;font-weight:700}
-h3{font-size:1.0625rem;font-weight:700}
+h2{font-size:1.5rem;line-height:1.2;font-weight:600;letter-spacing:-.015em}
+h3{font-size:1.0625rem;font-weight:600}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--fjord);outline-offset:2px}
-.demo{background:var(--lys);padding:.5rem 1rem;font-size:.875rem;display:flex;gap:.25rem 1rem;justify-content:center;flex-wrap:wrap;text-align:center}
-.demo button{background:none;border:0;padding:0;text-decoration:underline}
-.side{max-width:62rem;margin:0 auto;padding:1.5rem 1rem}
-.topp{display:flex;align-items:center;gap:1.5rem;max-width:62rem;margin:0 auto;padding:.875rem 1rem}
-.topp h1{font-size:1.25rem;font-weight:800;margin-right:auto}
+:focus-visible{outline:3px solid #4aa899;outline-offset:2px}
+.demo{background:#0d182d;color:#c6d2e4;padding:.4375rem 1rem;font-size:.8125rem;display:flex;gap:.125rem .75rem;justify-content:center;flex-wrap:wrap;text-align:center}
+.demo button{background:none;border:0;padding:0;text-decoration:underline;color:#fff}
+.hode{background:var(--natt);color:#fff}
+.topp{display:flex;align-items:center;gap:1rem;max-width:68rem;margin:0 auto;padding:1rem 1.25rem}
+.topp h1{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;margin-right:auto}
 .meny{display:flex;gap:.25rem}
-.meny button{background:none;border:0;border-radius:.5rem;padding:.5rem .875rem;font-weight:500}
-.meny button[aria-current=page]{background:var(--natt);color:#fff}
-.knapp{background:var(--natt);color:#fff;border:2px solid var(--natt);border-radius:.5rem;padding:.625rem 1.125rem;font-weight:700}
-.knapp:hover{background:var(--fjord);border-color:var(--fjord)}
-.knapp.lett{background:none;color:var(--natt)}
-.knapp.lett:hover{background:#d8e5f0}
-.knapp.fare{background:none;color:var(--rod);border-color:var(--rod)}
+.meny button{background:none;border:0;border-radius:99px;padding:.5rem 1rem;font-weight:500;color:#c6d2e4}
+.meny button:hover{color:#fff}
+.meny button[aria-current=page]{background:rgba(255,255,255,.14);color:#fff}
+.side{max-width:68rem;margin:0 auto;padding:2rem 1.25rem}
+.knapp{background:var(--nord);color:#fff;border:1.5px solid var(--nord);border-radius:99px;padding:.625rem 1.25rem;font-weight:600;transition:background .15s}
+.knapp:hover{background:var(--nord-m)}
+.knapp.lett{background:var(--hvit);color:var(--nord-m);border-color:#b9d6d0}
+.knapp.lett:hover{background:var(--mint)}
+.knapp.fare{background:var(--hvit);color:var(--rod);border-color:#e5bcbc}
+.knapp.fare:hover{background:#fbeeee}
 .knapp:disabled{opacity:.5;cursor:default}
+#ny{background:#fff;color:var(--natt);border-color:#fff}
+#ny:hover{background:#dfe8f3}
 .rad{display:flex;flex-wrap:wrap;gap:.625rem;align-items:center}
 
-/* Huset */
-.himmel{background:var(--fjord);color:#fff;padding:1.75rem 1rem 0;overflow:hidden}
-.himmel .tekst{max-width:46rem;margin:0 auto 1.5rem}
-.himmel .tekst p{font-size:1.5rem;font-weight:700;line-height:1.25}
-.hus{max-width:46rem;margin:0 auto}
-.tak{height:3.25rem;background:#fff;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
-.vegg{background:var(--natt);margin:0 1.25rem;padding:1.5rem 1.25rem 1.75rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem 1rem}
-.vindu{border:4px solid #fff;border-radius:3px;min-height:6.75rem;padding:.5rem .625rem;text-align:left;background:#0f2943;color:#fff;display:flex;flex-direction:column;justify-content:space-between;line-height:1.25;overflow-wrap:anywhere}
-.vindu b{font-size:1rem}
-.vindu span{font-size:.875rem}
-.vindu.bebodd{background:var(--lys);color:var(--blekk)}
-.vindu.kommer{border-style:dashed;border-color:#8fb0cd;background:none}
-.vindu:hover{outline:3px solid #fff;outline-offset:2px}
-.vindu:focus-visible{outline-color:#fff}
-.vindu .feil{display:inline-block;margin-top:.25rem!important;font-weight:700;background:var(--rod);color:#fff;padding:.125rem .375rem;margin:0 -.25rem;border-radius:3px}
-.snobakke{height:1rem;background:var(--sno);margin:0 -1rem}
+/* Blåtimen over fjellene */
+.blaatime{position:relative;height:19rem;color:#fff;background:linear-gradient(#14223d 0,#2b4170 45%,#7d7ba6 74%,#e3a99a 100%);overflow:hidden}
+.blaatime svg{position:absolute;inset:auto 0 0;width:100%;height:11rem;display:block}
+.blaatime .tekst{position:relative;max-width:68rem;margin:0 auto;padding:1.75rem 1.25rem}
+.blaatime .stor{font-size:clamp(2rem,5.5vw,3.25rem);font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.blaatime .liten{margin-top:.5rem;font-size:1.0625rem;color:#dbe4f2}
+.innhold{max-width:68rem;margin:-5.5rem auto 0;padding:0 1.25rem 2rem;position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
+
+/* Hybelradene */
+.hybler{background:var(--hvit);border-radius:1.25rem;overflow:hidden;box-shadow:0 18px 40px -22px rgba(20,34,61,.45)}
+.hybel{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;gap:.125rem 1rem;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--strek);padding:1rem 1.25rem}
+.hybel:first-child{border-top:0}
+.hybel:hover{background:#f7fafb}
+.hybel:focus-visible{outline-offset:-3px}
+.nr{font-size:2.25rem;font-weight:300;letter-spacing:-.04em;line-height:1;color:var(--nord);font-variant-numeric:tabular-nums}
+.hybel.ledig .nr{color:#93a3b5}
+.hvem b{display:block;font-weight:600;font-size:1.0625rem;overflow-wrap:anywhere}
+.hvem span{color:var(--dempet);font-size:.9375rem}
+.merke{border-radius:99px;padding:.25rem .75rem;font-size:.875rem;font-weight:600;white-space:nowrap;background:var(--mint);color:var(--nord-m)}
+.merke.tom{background:#e9eef3;color:#46576b}
+.merke.obs{background:var(--rav-l);color:var(--rav)}
+.belegg{grid-column:2/-1;display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:.5rem}
+.belegg i{height:.375rem;border-radius:3px;background:#e4eaf0}
+.belegg .a{background:#2f9a8b}
+.belegg .b{background:#8ccabf}
+.hybel.kommer .nr,.hybel.kommer b{color:#7a8a9c}
+.forklar{display:flex;gap:.25rem 1.25rem;flex-wrap:wrap;color:var(--dempet);font-size:.875rem;margin-top:.875rem;padding:0 .25rem}
 
 .liste{list-style:none;padding:0;margin:.75rem 0 0}
-.liste li{border-top:1px solid var(--strek);padding:.75rem 0;display:flex;gap:.25rem 1rem;align-items:baseline;flex-wrap:wrap}
-.liste .naar{flex:0 0 8.5rem;font-weight:700}
-.liste .hva{flex:1 1 14rem}
-.liste button{background:none;border:0;padding:0;text-decoration:underline;font-weight:500;color:var(--fjord)}
+.liste li{border-top:1px solid var(--strek);padding:.875rem 0;display:grid;grid-template-columns:4.75rem minmax(0,1fr) auto;gap:.125rem .75rem;align-items:baseline}
+.liste li:first-child{border-top:0}
+.liste .naar{color:var(--dempet)}
+.liste li>.hva:first-child{grid-column:1/3}
+.liste button{background:none;border:0;padding:0;font-weight:600;color:var(--nord)}
+.liste button:hover{text-decoration:underline}
+.obs-tekst{color:var(--rav);font-size:.9375rem}
 .dempet{color:var(--dempet)}
-.varsel{border-left:5px solid var(--rod);background:#fff;padding:.875rem 1rem;margin-bottom:1.5rem;display:flex;gap:.75rem 1rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.varsel{background:var(--rav-l);border-radius:1rem;padding:1rem 1.25rem;margin-bottom:1.5rem}
+.varsel p{margin-bottom:.75rem}
+.varsel .knapp{background:var(--rav);border-color:var(--rav)}
 
 /* Kalender */
-.kal{overflow-x:auto;background:#fff;margin-top:1rem;border:1px solid var(--strek)}
-.kal-inn{min-width:58rem}
-.kal-rad{display:grid;grid-template-columns:6rem 1fr;border-top:1px solid var(--strek)}
+.kal{overflow-x:auto;background:var(--hvit);margin-top:1.25rem;border-radius:1.25rem;box-shadow:0 18px 40px -28px rgba(20,34,61,.45)}
+.kal-inn{min-width:60rem}
+.kal-rad{display:grid;grid-template-columns:6.5rem 1fr;border-top:1px solid var(--strek)}
 .kal-rad:first-child{border-top:0}
-.kal-navn{padding:.75rem;font-weight:700;position:sticky;left:0;background:#fff;z-index:2;border-right:1px solid var(--strek)}
-.spor{position:relative;display:grid;grid-template-columns:repeat(28,1fr);min-height:3rem}
-.dag{border-left:1px solid #e3ebf2;text-align:center;font-size:.8125rem;padding:.375rem 0;line-height:1.25}
-.dag.helg{background:#f1f6fa}
-.dag.idag{background:var(--natt);color:#fff;font-weight:700}
-.spor .dag.idag.tom{background:#d8e5f0}
-.stolpe{position:absolute;top:.4rem;bottom:.4rem;background:var(--lys);border:0;border-radius:4px;padding:0 .5rem;text-align:left;font-weight:500;font-size:.875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kal-navn{padding:.875rem 1rem;font-weight:600;position:sticky;left:0;background:var(--hvit);z-index:2}
+.spor{position:relative;display:grid;grid-template-columns:repeat(28,1fr);min-height:3.25rem}
+.dag{text-align:center;font-size:.8125rem;padding:.5rem 0;line-height:1.3;color:var(--dempet)}
+.dag.helg{background:#f6f8fa}
+.dag.idag{color:var(--nord-m);font-weight:700;background:var(--mint)}
+.dag.tom.idag{background:#edf7f4}
+.stolpe{position:absolute;top:.5rem;bottom:.5rem;background:#2b7f74;color:#fff;border:0;border-radius:.625rem;padding:0 .75rem;text-align:left;font-weight:500;font-size:.875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stolpe:hover{background:var(--nord-m)}
 
 /* Faktura */
-.tabell{overflow-x:auto;background:#fff;border:1px solid var(--strek);margin:1rem 0}
-table{border-collapse:collapse;width:100%;min-width:42rem}
-th,td{text-align:left;padding:.625rem .75rem;border-top:1px solid var(--strek);vertical-align:top}
-thead th{border-top:0;color:var(--dempet);font-weight:500}
+.tabell{overflow-x:auto;background:var(--hvit);border-radius:1.25rem;margin:1.25rem 0;box-shadow:0 18px 40px -28px rgba(20,34,61,.45)}
+table{border-collapse:collapse;width:100%;min-width:44rem}
+th,td{text-align:left;padding:.875rem 1rem;border-top:1px solid var(--strek);vertical-align:top}
+thead th{border-top:0;color:var(--dempet);font-weight:500;font-size:.9375rem}
 .tall{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tfoot td{font-weight:800;border-top:2px solid var(--blekk)}
+tfoot td{font-weight:700;font-size:1.125rem}
 
 /* Dialog */
-dialog{border:0;padding:0;border-radius:.75rem;width:min(36rem,calc(100vw - 1.5rem));max-height:calc(100dvh - 2rem);color:var(--blekk);background:#fff}
-dialog::backdrop{background:rgba(15,41,67,.65)}
-.dlg{padding:1.25rem}
+dialog{border:0;padding:0;border-radius:1.5rem;width:min(34rem,calc(100vw - 1.5rem));max-height:calc(100dvh - 2rem);color:var(--blekk);background:var(--hvit)}
+dialog::backdrop{background:rgba(13,24,45,.6)}
+.dlg{padding:1.5rem}
 .dlg-topp{display:flex;justify-content:space-between;gap:1rem;align-items:start;margin-bottom:1rem}
-.lukk{background:none;border:0;text-decoration:underline;padding:.25rem}
-label{display:block;font-weight:500}
-input,select,textarea{width:100%;min-width:0;border:1.5px solid #7890a5;border-radius:.375rem;padding:.5625rem .625rem;background:#fff;margin-top:.25rem}
+.lukk{background:#eef2f6;border:0;border-radius:99px;padding:.375rem .875rem;font-weight:500;font-size:.9375rem}
+label{display:block;font-weight:500;font-size:.9375rem}
+input,select,textarea{width:100%;min-width:0;border:1px solid #8495a7;border-radius:.75rem;padding:.6875rem .75rem;background:var(--hvit);margin-top:.3125rem;font-size:1rem}
 .to{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.875rem}
-form{display:grid;grid-template-columns:minmax(0,1fr);gap:.875rem}
-.feilmld{color:var(--rod);font-weight:700}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.feilmld{color:var(--rod);font-weight:600}
 .feilmld:empty{display:none}
-.kode{display:flex;gap:.375rem;margin:.5rem 0}
-.kode i{font-style:normal;font-weight:800;font-size:1.75rem;line-height:1;background:var(--natt);color:#fff;border-radius:.375rem;padding:.625rem 0;width:2.625rem;text-align:center}
-.ok{color:var(--gronn);font-weight:700}
-.ikkeok{color:var(--rod);font-weight:700}
-.blokk{border-top:1px solid var(--strek);padding-top:1rem;margin-top:1.125rem}
+.kode{display:flex;gap:.375rem;margin:.625rem 0 .5rem}
+.kode i{font-style:normal;font-weight:500;font-size:1.75rem;line-height:1;background:var(--mint);color:#07423b;border-radius:.75rem;padding:.8125rem 0;width:2.75rem;text-align:center;font-variant-numeric:tabular-nums}
+.ok{color:var(--nord);font-weight:600}
+.ikkeok{color:var(--rav);font-weight:600}
+.blokk{border-top:1px solid var(--strek);padding-top:1.25rem;margin-top:1.25rem}
 .logg{list-style:none;margin:.5rem 0 0;padding:0;font-size:.9375rem}
-.logg li{display:grid;grid-template-columns:7.5rem 1fr;gap:.75rem;padding:.375rem 0}
+.logg li{display:grid;grid-template-columns:7.5rem 1fr;gap:.75rem;padding:.4375rem 0}
 .logg time{color:var(--dempet);font-variant-numeric:tabular-nums}
-#toast{position:fixed;left:50%;bottom:6rem;transform:translateX(-50%);background:var(--blekk);color:#fff;padding:.75rem 1.125rem;border-radius:.5rem;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;width:max-content;max-width:calc(100vw - 2rem)}
+#toast{position:fixed;left:50%;bottom:6.5rem;transform:translateX(-50%);background:var(--natt);color:#fff;padding:.75rem 1.25rem;border-radius:99px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;width:max-content;max-width:calc(100vw - 2rem);z-index:9}
 #toast.vis{opacity:1}
 
 @media(min-width:44rem){body{padding-bottom:2rem}#toast{bottom:2rem}}
+@media(min-width:60rem){
+  .innhold{grid-template-columns:minmax(0,1fr) 21rem;gap:2.5rem}
+  .plan{padding-top:7.25rem}
+  .hybel{padding:1.125rem 1.5rem}
+}
 @media(max-width:43.99rem){
-  .vegg{grid-template-columns:1fr 1fr;margin:0 .75rem;padding:1.125rem 1rem 1.375rem;gap:.875rem}
-  .vindu{min-height:5.5rem}
-  .himmel .tekst p{font-size:1.25rem}
-  .meny{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--strek);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom));z-index:5}
-  .meny button{flex:1;padding:.75rem .25rem}
+  .blaatime{height:16.5rem}
+  .blaatime .tekst{padding-top:1rem}
+  .innhold,.side{padding-left:1rem;padding-right:1rem}
+  .hybel{grid-template-columns:2.25rem minmax(0,1fr) auto;padding:1rem;gap:.125rem .75rem}
+  .meny{position:fixed;inset:auto 0 0;background:var(--hvit);box-shadow:0 -8px 24px -12px rgba(20,34,61,.3);padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom));z-index:5}
+  .meny button{flex:1;padding:.75rem .25rem;color:var(--dempet)}
+  .meny button:hover{color:var(--blekk)}
+  .meny button[aria-current=page]{background:var(--mint);color:var(--nord-m)}
   .topp{padding:.75rem 1rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{.demo,.topp,.ikkeprint,#toast{display:none!important}body{background:#fff;padding:0}.tabell{border:0;overflow:visible}table{min-width:0;font-size:.8125rem}}
+@media print{.demo,.hode,.ikkeprint,#toast{display:none!important}body{background:#fff;padding:0}.tabell{box-shadow:none;overflow:visible}table{min-width:0;font-size:.8125rem}}
 </style>
 </head>
 <body>
 <div class="demo"><span>Dette er en demo. Gjestene er oppdiktet, og ingen SMS blir sendt.</span><button id="nullstill">Start på nytt</button></div>
-<header class="topp">
+<header class="hode"><div class="topp">
   <h1>Hybler</h1>
   <nav class="meny" aria-label="Hovedmeny">
     <button data-vis="oversikt">Oversikt</button>
@@ -131,7 +161,7 @@ form{display:grid;grid-template-columns:minmax(0,1fr);gap:.875rem}
     <button data-vis="faktura">Faktura</button>
   </nav>
   <button class="knapp" id="ny">Ny booking</button>
-</header>
+</div></header>
 <main id="main"></main>
 <dialog id="dlg"><div class="dlg" id="dlgInn"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -210,13 +240,13 @@ function tegn() {
 }
 
 function oversikt() {
-  const t = iDag(); let ledig = 0, vinduer = "";
+  const t = iDag(), dager = [...Array(14)].map((_, i) => pluss(t, i)); let ute = 0, rader = "";
   for (let h = 1; h <= 8; h++) {
-    if (h > D.antall) { vinduer += `<button class="vindu kommer" data-hybel="${h}"><b>Hybel ${h}</b><span>Kommer</span></button>`; continue; }
-    const b = naaBor(h), n = neste(h)[0]; if (!b) ledig++;
-    vinduer += `<button class="vindu ${b ? "bebodd" : ""}" data-hybel="${h}"><b>Hybel ${h}</b>${
-      b ? `<span>${esc(b.navn)}<br>${b.laas === "feil" ? `<span class="feil">Kode mangler</span>` : "til " + kort(b.til)}</span>`
-        : `<span>Ledig${n ? "<br>til " + kort(n.fra) : ""}</span>`}</button>`;
+    if (h > D.antall) { rader += `<button class="hybel ledig kommer" data-hybel="${h}"><span class="nr">${h}</span><span class="hvem"><b>Kommer snart</b><span>Ikke tatt i bruk ennå</span></span></button>`; continue; }
+    const b = naaBor(h), n = neste(h)[0]; if (b) ute++;
+    const strek = dager.map(d => { const x = D.bookinger.find(y => y.hybel === h && y.fra <= d && y.til > d); return `<i class="${!x ? "" : x === b ? "a" : "b"}"></i>`; }).join("");
+    rader += `<button class="hybel ${b ? "" : "ledig"}" data-hybel="${h}" aria-label="Hybel ${h}, ${b ? esc(b.navn) : "ledig"}"><span class="nr">${h}</span><span class="hvem"><b>${b ? esc(b.navn) : "Ledig"}</b><span>${b ? "Til " + kort(b.til) : n ? `${esc(n.navn)} kommer ${kort(n.fra)}` : "Ingen bookinger framover"}</span></span>${
+      !b ? `<span class="merke tom">Ledig</span>` : b.laas === "feil" ? `<span class="merke obs">Kode mangler</span>` : b.laas === "sender" ? `<span class="merke tom">Sender kode</span>` : `<span class="merke">Utleid</span>`}<span class="belegg" aria-hidden="true">${strek}</span></button>`;
   }
   const feil = D.bookinger.filter(b => b.laas === "feil" && b.til > t);
   const hend = [];
@@ -225,12 +255,13 @@ function oversikt() {
     if (b.til >= t && b.til <= pluss(t, 14)) hend.push([b.til, "reiser fra", b]);
   }
   hend.sort((a, b) => a[0] < b[0] ? -1 : 1);
-  const dag = d => d === t ? "I dag" : d === pluss(t, 1) ? "I morgen" : kort(d);
-  return `<section class="himmel"><div class="tekst"><p>${ledig ? `${ledig} av ${D.antall} hybler er ledige i dag` : "Alle hyblene er utleid i dag"}</p></div>
-    <div class="hus"><div class="tak"></div><div class="vegg">${vinduer}</div></div><div class="snobakke"></div></section>
-  <div class="side">${feil.map(b => `<div class="varsel"><p><strong>Hybel ${b.hybel}: koden til ${esc(b.navn)} har ikke nådd låsen.</strong><br>Gjesten kommer ikke inn før dette er løst.</p><button class="knapp" data-igjen="${b.id}">Prøv igjen</button></div>`).join("")}
+  const dag = d => d === t ? "I dag" : d === pluss(t, 1) ? "I morgen" : kort(d), ledig = D.antall - ute;
+  return `<section class="blaatime"><svg viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#6b6f9b" d="M0 105 90 78 170 92 280 40 350 66 430 30 520 74 610 52 700 88 790 36 860 60 960 18 1050 70 1130 50 1200 80V180H0Z"/><path fill="#3f4f7d" d="M0 130 120 98 210 118 330 74 420 108 540 84 660 122 760 82 880 112 980 64 1080 106 1200 92V180H0Z"/><path fill="#22335a" d="M0 152 160 130 300 146 460 118 620 148 800 124 960 146 1090 122 1200 138V180H0Z"/></svg>
+    <div class="tekst"><p class="stor">${ledig ? `${ute} av ${D.antall} utleid` : "Alt er utleid"}</p><p class="liten">${ledig === 0 ? "Ingen ledige hybler i dag" : ledig === 1 ? "Én hybel er ledig i dag" : `${ledig} hybler er ledige i dag`}</p></div></section>
+  <div class="innhold"><section><div class="hybler">${rader}</div><p class="forklar">Strekene viser belegget de neste 14 nettene. Lys grønn er neste gjest.</p></section>
+  <section class="plan">${feil.map(b => `<div class="varsel"><p><strong>Koden til ${esc(b.navn)} har ikke nådd låsen på Hybel ${b.hybel}.</strong> Gjesten kommer ikke inn før dette er løst.</p><button class="knapp" data-igjen="${b.id}">Prøv igjen</button></div>`).join("")}
     <h2>De neste to ukene</h2>
-    <ul class="liste">${hend.map(([d, v, b]) => `<li><span class="naar">${dag(d)}</span><span class="hva">${esc(b.navn)} ${v} Hybel ${b.hybel}${v === "kommer til" && !b.sms ? `<br><span class="dempet">SMS med dørkode er ikke sendt</span>` : ""}</span><button data-booking="${b.id}">Vis booking</button></li>`).join("") || `<li>Ingen kommer eller reiser.</li>`}</ul></div>`;
+    <ul class="liste">${hend.map(([d, v, b]) => `<li><span class="naar">${dag(d)}</span><span class="hva">${esc(b.navn)} ${v} Hybel&nbsp;${b.hybel}${v === "kommer til" && !b.sms ? `<br><span class="obs-tekst">SMS ikke sendt</span>` : ""}</span><button data-booking="${b.id}" aria-label="Vis bookingen til ${esc(b.navn)}">Vis</button></li>`).join("") || `<li><span class="hva">Ingen kommer eller reiser.</span></li>`}</ul></section></div>`;
 }
 
 function kalender() {
