@@ -104,6 +104,8 @@ table{border-collapse:collapse;width:100%;min-width:44rem}
 th,td{text-align:left;padding:.875rem 1rem;border-top:1px solid var(--strek);vertical-align:top}
 thead th{border-top:0;color:var(--dempet);font-weight:500;font-size:.9375rem}
 .tall{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.betaler th,.betaler td{background:#eceef1;font-weight:700}
+.betaler .dempet{font-weight:400}
 tfoot td{font-weight:700;font-size:1.125rem}
 
 /* Dialog */
@@ -167,7 +169,7 @@ form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
 
 <script>
 "use strict";
-const LAGER = "hybel-demo-v1", $ = s => document.querySelector(s);
+const LAGER = "hybel-demo-v2", $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* Datoer er alltid tekst (ÅÅÅÅ-MM-DD), regnet i UTC, så ingen dag kan forskyves av tidssone. */
@@ -187,16 +189,16 @@ const naa = () => { const d = new Date(); return iDag() + " " + to2(d.getHours()
 function startdata() {
   const t = iDag(); let id = 0;
   const b = (hybel, navn, tlf, fra, til, type, pris, kode, ekstra) =>
-    ({ id: ++id, hybel, navn, tlf, fra: pluss(t, fra), til: pluss(t, til), type, pris, kode, laas: "ok", sms: true, faktura: "", ...ekstra });
+    ({ id: ++id, hybel, navn, tlf, fra: pluss(t, fra), til: pluss(t, til), type, pris, kode, laas: "ok", sms: true, faktura: "", kurs: "", ...ekstra });
   const bookinger = [
-    b(1, "Jonas Eriksen", "000 00 101", -52, 68, "mnd", 9500, "004817"),
-    b(2, "Marta Kowalska", "000 00 102", -6, 8, "natt", 650, "007362", { faktura: "Eksempel Bygg AS" }),
-    b(2, "Pawel Nowak", "000 00 103", 10, 24, "natt", 650, "002951", { sms: false, faktura: "Eksempel Bygg AS" }),
-    b(3, "Sara Lindqvist", "000 00 104", -20, -3, "natt", 700, "006148"),
-    b(3, "Henrik Moen", "000 00 105", 2, 9, "natt", 700, "009274", { sms: false }),
-    b(4, "Amina Yusuf", "000 00 106", -95, 87, "mnd", 9200, "003586"),
-    b(5, "Tomas Berg", "000 00 107", 0, 5, "natt", 750, "008439", { laas: "feil", sms: false }),
-    b(6, "Liv Karlsen", "000 00 108", -33, -12, "natt", 700, "005723"),
+    b(1, "Jonas Eriksen", "000 00 101", -52, 68, "mnd", 9500, "004817", { kurs: "Yrkessjåfør grunnutdanning" }),
+    b(2, "Marta Kowalska", "000 00 102", -6, 8, "natt", 650, "007362", { kurs: "Yrkessjåfør etterutdanning", faktura: "Eksempel Transport AS" }),
+    b(2, "Pawel Nowak", "000 00 103", 10, 24, "natt", 650, "002951", { kurs: "Lastebil med henger", faktura: "Eksempel Transport AS", sms: false }),
+    b(3, "Sara Lindqvist", "000 00 104", -20, -3, "natt", 700, "006148", { kurs: "Lastebil", faktura: "Eksempel Transport AS" }),
+    b(3, "Henrik Moen", "000 00 105", 2, 9, "natt", 700, "009274", { kurs: "Lett lastebil", sms: false }),
+    b(4, "Amina Yusuf", "000 00 106", -95, 87, "mnd", 9200, "003586", { kurs: "Yrkessjåfør grunnutdanning" }),
+    b(5, "Tomas Berg", "000 00 107", 0, 5, "natt", 750, "008439", { kurs: "Yrkessjåfør etterutdanning", faktura: "Demo Bygg AS", laas: "feil", sms: false }),
+    b(6, "Liv Karlsen", "000 00 108", -33, -12, "natt", 700, "005723", { kurs: "Lastebil", faktura: "Demo Bygg AS" }),
   ];
   const logg = [];
   const l = (hybel, dag, kl, tekst) => logg.push({ hybel, t: pluss(t, dag) + " " + kl, tekst });
@@ -214,6 +216,8 @@ function startdata() {
   }
   return { bookinger, logg, nesteId: id + 1, antall: 6, dag: t };
 }
+const KURS = ["Yrkessjåfør grunnutdanning", "Yrkessjåfør etterutdanning", "Lastebil", "Lastebil med henger", "Lett lastebil", "Personbil"];
+const betaler = b => b.faktura || b.navn;
 let D;
 function lagre() { try { localStorage.setItem(LAGER, JSON.stringify(D)); } catch {} }
 try { D = JSON.parse(localStorage.getItem(LAGER)); } catch {}
@@ -288,20 +292,26 @@ function linjer(m) {
     return { b, f, t, n, iMnd, sum: Math.round(b.type === "mnd" ? b.pris * n / iMnd : b.pris * n) };
   }).sort((x, y) => x.b.hybel - y.b.hybel || (x.f < y.f ? -1 : 1));
 }
+/* Samme firma skrevet med ulik stor/liten bokstav regnes som ett. */
+function grupper(m) {
+  const g = new Map();
+  for (const x of linjer(m)) { const n = betaler(x.b), k = (x.b.faktura ? "f:" + n.toLowerCase() : "g:" + x.b.id); if (!g.has(k)) g.set(k, { navn: n, firma: !!x.b.faktura, l: [] }); g.get(k).l.push(x); }
+  return [...g.values()].map(x => ({ ...x, sum: x.l.reduce((s, y) => s + y.sum, 0) })).sort((a, b) => b.firma - a.firma || a.navn.localeCompare(b.navn, "nb"));
+}
 function faktura() {
-  const l = linjer(fMnd), valg = [];
+  const g = grupper(fMnd), l = g.flatMap(x => x.l), valg = [];
   for (let i = -4; i <= 3; i++) { const d = new Date(Date.UTC(+iDag().slice(0,4), +iDag().slice(5,7) - 1 + i, 1)).toISOString().slice(0, 7); valg.push(d); }
   return `<div class="side"><h2>Fakturagrunnlag for ${mndNavn(fMnd).toLowerCase()}</h2>
     <div class="rad ikkeprint" style="margin-top:1rem;align-items:end"><label style="flex:0 1 14rem">Måned<select id="fMnd">${valg.map(v => `<option value="${v}" ${v === fMnd ? "selected" : ""}>${mndNavn(v)}</option>`).join("")}</select></label>
     <button class="knapp" id="csv" ${l.length ? "" : "disabled"}>Last ned til Excel</button><button class="knapp lett" id="pdf" ${l.length ? "" : "disabled"}>Skriv ut eller lagre PDF</button></div>
-    ${l.length ? `<div class="tabell"><table><thead><tr><th>Hybel</th><th>Gjest</th><th>Faktureres</th><th>Periode</th><th class="tall">Netter</th><th class="tall">Pris</th><th class="tall">Beløp</th></tr></thead><tbody>
-    ${l.map(x => `<tr><td>${x.b.hybel}</td><td>${esc(x.b.navn)}</td><td>${esc(x.b.faktura || x.b.navn)}</td><td>${kort(x.f)} til ${kort(x.t)}</td><td class="tall">${x.b.type === "mnd" ? `${x.n} av ${x.iMnd}` : x.n}</td><td class="tall">${prisTekst(x.b)}</td><td class="tall">${kr(x.sum)}</td></tr>`).join("")}
-    </tbody><tfoot><tr><td colspan="6">Sum</td><td class="tall">${kr(l.reduce((s, x) => s + x.sum, 0))}</td></tr></tfoot></table></div>
+    ${l.length ? `<div class="tabell"><table><thead><tr><th>Gjest</th><th>Kurs</th><th>Hybel</th><th>Periode</th><th class="tall">Netter</th><th class="tall">Pris</th><th class="tall">Beløp</th></tr></thead>
+    ${g.map(f => `<tbody><tr class="betaler"><th colspan="6" scope="rowgroup">${esc(f.navn)}${f.firma ? "" : ` <span class="dempet">betaler selv</span>`}</th><td class="tall">${kr(f.sum)}</td></tr>${f.l.map(x => `<tr><td>${esc(x.b.navn)}</td><td>${esc(x.b.kurs)}</td><td>${x.b.hybel}</td><td>${kort(x.f)} til ${kort(x.t)}</td><td class="tall">${x.b.type === "mnd" ? `${x.n} av ${x.iMnd}` : x.n}</td><td class="tall">${prisTekst(x.b)}</td><td class="tall">${kr(x.sum)}</td></tr>`).join("")}</tbody>`).join("")}
+    <tfoot><tr><td colspan="6">Sum for måneden</td><td class="tall">${kr(l.reduce((s, x) => s + x.sum, 0))}</td></tr></tfoot></table></div>
     <p class="dempet">Tallene gjelder hele måneden, også netter som ikke er brukt ennå. Går et opphold over to måneder, deles det mellom dem.</p>` : `<p style="margin-top:1.5rem">Ingen opphold i ${mndNavn(fMnd).toLowerCase()}.</p>`}</div>`;
 }
 function lastNed() {
   const trygg = s => { s = String(s); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
-  const r = [["Hybel","Gjest","Faktureres","Fra","Til","Netter","Pristype","Pris","Beløp"], ...linjer(fMnd).map(x => [x.b.hybel, x.b.navn, x.b.faktura || x.b.navn, lang(x.f), lang(x.t), x.n, x.b.type === "mnd" ? "Per måned" : "Per natt", x.b.pris, x.sum])];
+  const r = [["Faktureres","Gjest","Kurs","Hybel","Fra","Til","Netter","Pristype","Pris","Beløp"], ...grupper(fMnd).flatMap(g => g.l.map(x => [g.navn, x.b.navn, x.b.kurs, x.b.hybel, lang(x.f), lang(x.t), x.n, x.b.type === "mnd" ? "Per måned" : "Per natt", x.b.pris, x.sum]))];
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["\ufeff" + r.map(k => k.map(trygg).join(";")).join("\r\n")], { type: "text/csv" }));
   a.download = `fakturagrunnlag-${fMnd}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
@@ -330,7 +340,7 @@ function visBooking(id) {
     : b.laas === "ok" ? `<p class="ok">Koden er på låsen</p>`
     : b.laas === "sender" ? `<p>Legger koden på låsen …</p>`
     : `<p class="ikkeok">Koden har ikke nådd låsen</p>`;
-  aapne(esc(b.navn), `<p>Hybel ${b.hybel}, ${lang(b.fra)} til ${lang(b.til)}<br>Telefon ${esc(b.tlf)}<br>${prisTekst(b)}${b.faktura ? `, faktureres ${esc(b.faktura)}` : ""}</p>
+  aapne(esc(b.navn), `<p>Hybel ${b.hybel}, ${lang(b.fra)} til ${lang(b.til)}${b.kurs ? `<br>${esc(b.kurs)}` : ""}<br>Telefon ${esc(b.tlf)}<br>${prisTekst(b)}${b.faktura ? `, faktureres ${esc(b.faktura)}` : ""}</p>
     <div class="blokk"><h3>Dørkode</h3><div class="kode" role="img" aria-label="Kode ${b.kode}">${[...b.kode].map(c => `<i>${c}</i>`).join("")}</div>${st}
     ${ferdig ? "" : `<div class="rad" style="margin-top:.875rem">${b.laas === "feil" ? `<button class="knapp" data-igjen="${id}">Prøv igjen</button>` : `<button class="knapp" data-sms="${id}" ${b.laas === "ok" ? "" : "disabled"}>${b.sms ? "Send SMS på nytt" : "Send SMS"}</button>`}<button class="knapp lett" data-nykode="${id}" ${b.laas === "sender" ? "disabled" : ""}>Lag ny kode</button></div>`}</div>
     ${ferdig ? "" : `<div class="blokk"><h3>Endre opphold</h3><form data-endre="${id}" style="margin-top:.5rem"><div class="to"><label>Fra<input type="date" name="fra" value="${b.fra}" required></label><label>Til<input type="date" name="til" value="${b.til}" required></label></div><p class="feilmld" role="alert"></p><div class="rad"><button class="knapp lett">Lagre datoer</button><button type="button" class="knapp fare" data-slutt="${id}">${b.fra <= iDag() ? "Avslutt i dag" : "Slett booking"}</button></div></form></div>`}
@@ -342,9 +352,10 @@ function nyBooking(h) {
   aapne("Ny booking", `<form id="nyForm"><label>Hybel<select name="hybel">${[...Array(D.antall)].map((_, i) => `<option value="${i+1}" ${i + 1 === f ? "selected" : ""}>Hybel ${i+1}</option>`).join("")}</select></label>
     <label>Navn<input name="navn" required maxlength="60" autocomplete="off"></label>
     <label>Telefon<input name="tlf" type="tel" required maxlength="20" autocomplete="off"></label>
+    <label>Kurs (valgfritt)<input name="kurs" list="kursliste" maxlength="60" autocomplete="off"></label><datalist id="kursliste">${KURS.map(k => `<option value="${k}">`).join("")}</datalist>
     <div class="to"><label>Fra<input type="date" name="fra" value="${iDag()}" required></label><label>Til<input type="date" name="til" value="${pluss(iDag(), 1)}" required></label></div>
     <div class="to"><label>Betaling<select name="type"><option value="natt">Per natt</option><option value="mnd">Per måned</option></select></label><label>Pris i kroner<input name="pris" type="number" min="0" step="1" value="700" required></label></div>
-    <label>Hvem faktureres? (valgfritt)<input name="faktura" maxlength="60" placeholder="Tomt betyr gjesten selv" autocomplete="off"></label>
+    <label>Arbeidsgiver som skal faktureres (valgfritt)<input name="faktura" list="firmaer" maxlength="60" placeholder="Tomt: gjesten betaler" autocomplete="off"></label><datalist id="firmaer">${[...new Set(D.bookinger.map(b => b.faktura).filter(Boolean))].map(f => `<option value="${esc(f)}">`).join("")}</datalist>
     <p class="feilmld" role="alert"></p><button class="knapp">Lagre og lag dørkode</button></form>`);
 }
 
@@ -404,7 +415,7 @@ document.addEventListener("submit", e => {
   if (s.id === "nyForm") {
     const h = +v.hybel, f = !v.navn.trim() ? "Skriv inn navnet på gjesten." : v.tlf.replace(/\D/g, "").length < 8 ? "Telefonnummeret må ha minst 8 sifre." : datofeil(h);
     if (f) return feil(f);
-    const b = { id: D.nesteId++, hybel: h, navn: v.navn.trim(), tlf: v.tlf.trim(), fra: v.fra, til: v.til, type: v.type, pris: +v.pris, faktura: v.faktura.trim(), kode: nyKode(), laas: "sender", sms: false };
+    const b = { id: D.nesteId++, hybel: h, navn: v.navn.trim(), tlf: v.tlf.trim(), fra: v.fra, til: v.til, type: v.type, pris: +v.pris, faktura: v.faktura.trim(), kurs: v.kurs.trim(), kode: nyKode(), laas: "sender", sms: false };
     D.bookinger.push(b); loggfor(h, `Booking opprettet for ${b.navn}`); leggPaaLaas(b.id);
   } else if (s.dataset.endre) {
     const b = finn(+s.dataset.endre), f = datofeil(b.hybel, b.id); if (f) return feil(f);
