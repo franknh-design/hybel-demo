@@ -125,6 +125,13 @@ input,select,textarea{width:100%;min-width:0;border:1px solid #7f8896;border-rad
 form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
 .to.smal{grid-template-columns:7rem minmax(0,1fr)}
 .nyfirma{display:grid;gap:1rem;border-left:3px solid var(--nord);padding-left:1rem}
+.brreg{background:#f1f2f4;border-radius:.5rem;padding:.875rem}
+.treff p{margin-top:.625rem}
+.treff button{display:block;width:100%;text-align:left;background:var(--hvit);border:0;border-top:1px solid var(--strek);padding:.625rem .75rem}
+.treff button:first-child{margin-top:.625rem;border-top:0}
+.treff button:hover{background:var(--mint)}
+.treff button b{display:block;font-weight:600;overflow-wrap:anywhere}
+.treff button>span{color:var(--dempet);font-size:.9375rem}
 .nyfirma[hidden]{display:none}
 .feilmld{color:var(--rod);font-weight:600}
 .feilmld:empty{display:none}
@@ -369,9 +376,10 @@ function visBooking(id) {
     ${n.length ? `<div class="blokk"><h3>Neste gjest</h3><p>${esc(n[0].navn)}, fra ${lang(n[0].fra)}</p></div>` : ""}${loggHtml(b.hybel)}`);
 }
 
-const adresseFelt = (x, p, krav) => `<label>Adresse${krav ? "" : " (valgfritt)"}<input name="${p}adresse" maxlength="80" value="${esc(x.adresse)}" ${krav ? "required" : ""} autocomplete="off"></label>
+const adresseFelt = (x, p, krav) => `<label>Adresse${krav ? "" : " (valgfritt)"}<input name="${p}adresse" maxlength="160" value="${esc(x.adresse)}" ${krav ? "required" : ""} autocomplete="off"></label>
     <div class="to smal"><label>Postnr.<input name="${p}postnr" inputmode="numeric" maxlength="10" value="${esc(x.postnr)}" ${krav ? "required" : ""} autocomplete="off"></label><label>Sted<input name="${p}sted" maxlength="40" value="${esc(x.sted)}" ${krav ? "required" : ""} autocomplete="off"></label></div>`;
-const firmaFelt = f => `<label>Firmanavn<input name="fnavn" required maxlength="60" value="${esc(f.navn)}" autocomplete="off"></label>
+const firmaFelt = f => `<div class="brreg"><label>Søk i Brønnøysundregistrene<input type="search" data-brreg placeholder="Firmanavn eller org.nr." autocomplete="off"></label><div class="treff" aria-live="polite"></div></div>
+    <label>Firmanavn<input name="fnavn" required maxlength="120" value="${esc(f.navn)}" autocomplete="off"></label>
     <label>Org.nr.<input name="forgnr" required inputmode="numeric" maxlength="12" value="${esc(f.orgnr ? orgnr(f.orgnr) : "")}" autocomplete="off"></label>${adresseFelt(f, "f", true)}
     <label>E-post for faktura (valgfritt)<input name="fepost" type="email" maxlength="80" value="${esc(f.epost)}" autocomplete="off"></label>`;
 /* Gjest, kurs og betaling: likt i ny booking og når opplysningene endres. */
@@ -381,6 +389,49 @@ const gjestFelt = b => `<label>Navn<input name="navn" required maxlength="60" va
     <label>Kurs (valgfritt)<input name="kurs" list="kursliste" maxlength="60" value="${esc(b.kurs)}" autocomplete="off"></label><datalist id="kursliste">${KURS.map(k => `<option value="${k}">`).join("")}</datalist>`;
 const betalFelt = b => `<div class="to"><label>Betaling<select name="type"><option value="natt">Per natt</option><option value="mnd" ${b.type === "mnd" ? "selected" : ""}>Per måned</option></select></label><label>Pris i kroner<input name="pris" type="number" min="0" step="1" value="${b.pris ?? 700}" required></label></div>
     <label>Hvem betaler?<select name="firma"><option value="0">Gjesten selv</option>${D.firmaer.map(f => `<option value="${f.id}" ${f.id === b.firma ? "selected" : ""}>${esc(f.navn)}</option>`).join("")}<option value="ny">Nytt firma …</option></select></label><div class="nyfirma" hidden></div>`;
+/* Åpent API, ingen nøkkel. Postadressen brukes når firmaet har en, ellers forretningsadressen. */
+const BRREG = "https://data.brreg.no/enhetsregisteret/api/enheter";
+let brregNr = 0, brregT, brregTreff = [];
+async function brregSok(felt) {
+  const q = felt.value.trim(), ut = felt.closest(".brreg").querySelector(".treff"), nr = q.replace(/\s/g, ""), min = ++brregNr;
+  const vis = h => { if (min === brregNr) ut.innerHTML = h; };
+  if (/^\d+$/.test(nr) ? nr.length !== 9 : q.length < 3) return vis("");
+  vis(`<p class="dempet">Søker …</p>`);
+  try {
+    const erNr = /^\d{9}$/.test(nr);
+    const svar = await fetch(erNr ? `${BRREG}/${nr}` : `${BRREG}?size=6&navn=${encodeURIComponent(q)}`, { credentials: "omit", signal: AbortSignal.timeout(8000) });
+    if (min !== brregNr) return;
+    if (erNr && (svar.status === 404 || svar.status === 410 || svar.status === 400)) return vis(`<p>Fant ikke org.nr. ${orgnr(nr)}. Sjekk at det er hovedenheten, eller fyll inn feltene selv.</p>`);
+    if (!svar.ok) throw new Error(svar.status);
+    const j = await svar.json(); if (min !== brregNr) return;
+    brregTreff = erNr ? [j] : j._embedded?.enheter || [];
+    if (!brregTreff.length) return vis(`<p>Ingen firmaer passer med «${esc(q)}». Prøv et annet navn, eller fyll inn feltene selv.</p>`);
+    vis(brregTreff.map((e, i) => { const a = brregAdr(e); return `<button type="button" data-treff="${i}"><b>${esc(e.navn)}</b><span>${orgnr(e.organisasjonsnummer)}${a.sted ? ", " + esc(a.sted) : ""}${brregObs(e) ? ` <span class="obs-tekst">${brregObs(e)}</span>` : ""}</span></button>`; }).join(""));
+  } catch { vis(`<p>Får ikke kontakt med Brønnøysundregistrene. Prøv igjen, eller fyll inn feltene selv.</p>`); }
+}
+const brregAdr = e => { const a = e.postadresse || e.forretningsadresse || {}; return { adresse: (a.adresse || []).filter(Boolean).join(", "), postnr: a.postnummer || "", sted: a.poststed || "" }; };
+const brregObs = e => e.slettedato ? "Slettet" : e.konkurs ? "Konkurs" : e.underAvvikling || e.underTvangsavviklingEllerTvangsopplosning ? "Under avvikling" : "";
+function brregVelg(k) {
+  const e = brregTreff[+k.dataset.treff], f = k.closest("form").elements, a = brregAdr(e), obs = brregObs(e), ut = k.closest(".treff");
+  if (!e) return;
+  brregNr++;
+  f.fnavn.value = e.navn; f.forgnr.value = orgnr(e.organisasjonsnummer); f.fadresse.value = a.adresse; f.fpostnr.value = a.postnr; f.fsted.value = a.sted;
+  if (e.epostadresse) f.fepost.value = e.epostadresse;
+  ut.innerHTML = obs ? `<p class="obs-tekst"><strong>${obs}.</strong> Sjekk firmaet før du sender faktura.</p>` : `<p class="ok">Hentet ${esc(e.navn)}</p>`;
+  f.fepost.focus();
+}
+/* Kartverkets åpne adresseregister. Bare postnummeret sendes, aldri navn eller adresse. */
+async function hentSted(felt) {
+  const nr = felt.value.trim(), sted = felt.form.elements[felt.name.replace("postnr", "sted")];
+  if (!/^\d{4}$/.test(nr)) return;
+  try {
+    const j = await (await fetch(`https://ws.geonorge.no/adresser/v1/sok?postnummer=${nr}&treffPerSide=1&filtrer=adresser.poststed`, { signal: AbortSignal.timeout(6000) })).json();
+    const navn = j.adresser?.[0]?.poststed;
+    if (felt.value.trim() !== nr) return;
+    if (navn) sted.value = sted.dataset.auto = navn;
+    else if (sted.value === sted.dataset.auto) sted.value = "";
+  } catch { /* Stedet kan alltid skrives inn for hånd. */ }
+}
 /* Leser firmafeltene. Gir { feil } eller { id }. */
 function lagreFirma(v, id) {
   const nr = v.forgnr.replace(/\s/g, ""), navn = v.fnavn.trim();
@@ -433,6 +484,7 @@ document.addEventListener("click", e => {
   else if (k.id === "pdf") print();
   else if ("lukk" in d) $("#dlg").close();
   else if (d.kal) { kalFra = d.kal === "0" ? pluss(iDag(), -3) : pluss(kalFra, +d.kal); tegn(); }
+  else if (d.treff) brregVelg(k);
   else if (d.firma) visFirma(+d.firma);
   else if (d.gjest) endreGjest(+d.gjest);
   else if (d.hybel) visHybel(+d.hybel);
@@ -452,6 +504,8 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("change", e => { if (e.target.id === "fMnd") { fMnd = e.target.value; tegn(); }
   if (e.target.name === "firma") { const n = e.target.form.querySelector(".nyfirma"), ny = e.target.value === "ny"; n.hidden = !ny; n.innerHTML = ny ? firmaFelt({}) : ""; } });
+document.addEventListener("input", e => { if (/postnr$/.test(e.target.name)) hentSted(e.target); if ("brreg" in e.target.dataset) { clearTimeout(brregT); brregNr++; brregT = setTimeout(brregSok, 350, e.target); } });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && "brreg" in e.target.dataset) { e.preventDefault(); clearTimeout(brregT); brregSok(e.target); } });
 document.addEventListener("submit", e => {
   e.preventDefault(); const s = e.target, v = Object.fromEntries(new FormData(s)), feil = t => { s.querySelector(".feilmld").textContent = t; };
   const datofeil = (h, unntatt) => {
