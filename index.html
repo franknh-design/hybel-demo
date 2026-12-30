@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Hybler – demo</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2314223d'/><rect x='4' y='4' width='8' height='8' fill='%238ccabf'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23000'/><rect x='4' y='4' width='8' height='8' fill='%23ed1f24'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --natt:#14223d; --blekk:#17263c; --dempet:#5a6b80; --is:#f3f6f9; --hvit:#fff; --strek:#e0e7ee;
-  --nord:#0b6e63; --nord-m:#095a51; --mint:#d6ede7; --rav:#a34a12; --rav-l:#fdeadb; --rod:#ad2b2b;
+  --natt:#000; --blekk:#1a202c; --dempet:#4a5568; --is:#f4f5f7; --hvit:#fff; --strek:#e2e5ea;
+  --nord:#dc1a1f; --nord-m:#b01216; --mint:#fdeaea; --rav:#8a4b00; --rav-l:#fff0d4; --rod:#b01216;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -22,53 +22,52 @@ h2{font-size:1.5rem;line-height:1.2;font-weight:600;letter-spacing:-.015em}
 h3{font-size:1.0625rem;font-weight:600}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid #4aa899;outline-offset:2px}
-.demo{background:#0d182d;color:#c6d2e4;padding:.4375rem 1rem;font-size:.8125rem;display:flex;gap:.125rem .75rem;justify-content:center;flex-wrap:wrap;text-align:center}
+:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
+.demo{background:#1a202c;color:#d5dae1;padding:.4375rem 1rem;font-size:.8125rem;display:flex;gap:.125rem .75rem;justify-content:center;flex-wrap:wrap;text-align:center}
 .demo button{background:none;border:0;padding:0;text-decoration:underline;color:#fff}
 .hode{background:var(--natt);color:#fff}
 .topp{display:flex;align-items:center;gap:1rem;max-width:68rem;margin:0 auto;padding:1rem 1.25rem}
 .topp h1{font-size:1.25rem;font-weight:700;letter-spacing:-.02em;margin-right:auto}
 .meny{display:flex;gap:.25rem}
-.meny button{background:none;border:0;border-radius:99px;padding:.5rem 1rem;font-weight:500;color:#c6d2e4}
+.meny button{background:none;border:0;border-radius:.375rem;padding:.5rem 1rem;font-weight:500;color:#d5dae1}
 .meny button:hover{color:#fff}
-.meny button[aria-current=page]{background:rgba(255,255,255,.14);color:#fff}
+.meny button[aria-current=page]{background:rgba(255,255,255,.16);color:#fff}
 .side{max-width:68rem;margin:0 auto;padding:2rem 1.25rem}
-.knapp{background:var(--nord);color:#fff;border:1.5px solid var(--nord);border-radius:99px;padding:.625rem 1.25rem;font-weight:600;transition:background .15s}
+.knapp{background:var(--nord);color:#fff;border:1.5px solid var(--nord);border-radius:.375rem;padding:.625rem 1.25rem;font-weight:600;transition:background .15s}
 .knapp:hover{background:var(--nord-m)}
-.knapp.lett{background:var(--hvit);color:var(--nord-m);border-color:#b9d6d0}
-.knapp.lett:hover{background:var(--mint)}
+.knapp.lett{background:var(--hvit);color:var(--blekk);border-color:#a9b1bd}
+.knapp.lett:hover{background:#eceef1}
 .knapp.fare{background:var(--hvit);color:var(--rod);border-color:#e5bcbc}
 .knapp.fare:hover{background:#fbeeee}
 .knapp:disabled{opacity:.5;cursor:default}
-#ny{background:#fff;color:var(--natt);border-color:#fff}
-#ny:hover{background:#dfe8f3}
 .rad{display:flex;flex-wrap:wrap;gap:.625rem;align-items:center}
 
 /* Blåtimen over fjellene */
-.blaatime{position:relative;height:19rem;color:#fff;background:linear-gradient(#14223d 0,#2b4170 45%,#7d7ba6 74%,#e3a99a 100%);overflow:hidden}
+.blaatime{position:relative;height:19rem;color:#fff;background:linear-gradient(#000 0,#1c0a0c 42%,#7c1418 72%,#ed1f24 100%);overflow:hidden}
 .blaatime svg{position:absolute;inset:auto 0 0;width:100%;height:11rem;display:block}
 .blaatime .tekst{position:relative;max-width:68rem;margin:0 auto;padding:1.75rem 1.25rem}
 .blaatime .stor{font-size:clamp(2rem,5.5vw,3.25rem);font-weight:600;letter-spacing:-.035em;line-height:1.05}
-.blaatime .liten{margin-top:.5rem;font-size:1.0625rem;color:#dbe4f2}
+.blaatime .liten{margin-top:.5rem;font-size:1.0625rem;color:#e6e8ec}
 .innhold{max-width:68rem;margin:-5.5rem auto 0;padding:0 1.25rem 2rem;position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:2rem}
 
 /* Hybelradene */
-.hybler{background:var(--hvit);border-radius:1.25rem;overflow:hidden;box-shadow:0 18px 40px -22px rgba(20,34,61,.45)}
+.hybler{background:var(--hvit);border-radius:.75rem;overflow:hidden;box-shadow:0 18px 40px -22px rgba(0,0,0,.45)}
 .hybel{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;gap:.125rem 1rem;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--strek);padding:1rem 1.25rem}
 .hybel:first-child{border-top:0}
-.hybel:hover{background:#f7fafb}
+.hybel:hover{background:#f8f9fa}
 .hybel:focus-visible{outline-offset:-3px}
 .nr{font-size:2.25rem;font-weight:300;letter-spacing:-.04em;line-height:1;color:var(--nord);font-variant-numeric:tabular-nums}
 .hybel.ledig .nr{color:#93a3b5}
 .hvem b{display:block;font-weight:600;font-size:1.0625rem;overflow-wrap:anywhere}
-.hvem span{color:var(--dempet);font-size:.9375rem}
-.merke{border-radius:99px;padding:.25rem .75rem;font-size:.875rem;font-weight:600;white-space:nowrap;background:var(--mint);color:var(--nord-m)}
-.merke.tom{background:#e9eef3;color:#46576b}
+.hvem span{display:block;color:var(--dempet);font-size:.9375rem}
+.hvem .datoer{color:var(--blekk);font-weight:500}
+.merke{border-radius:.25rem;padding:.25rem .75rem;font-size:.875rem;font-weight:600;white-space:nowrap;background:#1a202c;color:#fff}
+.merke.tom{background:#fff;color:#1a202c;box-shadow:inset 0 0 0 1px #a9b1bd}
 .merke.obs{background:var(--rav-l);color:var(--rav)}
 .belegg{grid-column:2/-1;display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:.5rem}
 .belegg i{height:.375rem;border-radius:3px;background:#e4eaf0}
-.belegg .a{background:#2f9a8b}
-.belegg .b{background:#8ccabf}
+.belegg .a{background:#1a202c}
+.belegg .b{background:#9aa3b0}
 .hybel.kommer .nr,.hybel.kommer b{color:#7a8a9c}
 .forklar{display:flex;gap:.25rem 1.25rem;flex-wrap:wrap;color:var(--dempet);font-size:.875rem;margin-top:.875rem;padding:0 .25rem}
 
@@ -86,7 +85,7 @@ button{cursor:pointer}
 .varsel .knapp{background:var(--rav);border-color:var(--rav)}
 
 /* Kalender */
-.kal{overflow-x:auto;background:var(--hvit);margin-top:1.25rem;border-radius:1.25rem;box-shadow:0 18px 40px -28px rgba(20,34,61,.45)}
+.kal{overflow-x:auto;background:var(--hvit);margin-top:1.25rem;border-radius:.75rem;box-shadow:0 18px 40px -28px rgba(0,0,0,.45)}
 .kal-inn{min-width:60rem}
 .kal-rad{display:grid;grid-template-columns:6.5rem 1fr;border-top:1px solid var(--strek)}
 .kal-rad:first-child{border-top:0}
@@ -95,12 +94,12 @@ button{cursor:pointer}
 .dag{text-align:center;font-size:.8125rem;padding:.5rem 0;line-height:1.3;color:var(--dempet)}
 .dag.helg{background:#f6f8fa}
 .dag.idag{color:var(--nord-m);font-weight:700;background:var(--mint)}
-.dag.tom.idag{background:#edf7f4}
-.stolpe{position:absolute;top:.5rem;bottom:.5rem;background:#2b7f74;color:#fff;border:0;border-radius:.625rem;padding:0 .75rem;text-align:left;font-weight:500;font-size:.875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dag.tom.idag{background:#fef5f5}
+.stolpe{position:absolute;top:.5rem;bottom:.5rem;background:#1a202c;color:#fff;border:0;border-radius:.375rem;padding:0 .75rem;text-align:left;font-weight:500;font-size:.875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stolpe:hover{background:var(--nord-m)}
 
 /* Faktura */
-.tabell{overflow-x:auto;background:var(--hvit);border-radius:1.25rem;margin:1.25rem 0;box-shadow:0 18px 40px -28px rgba(20,34,61,.45)}
+.tabell{overflow-x:auto;background:var(--hvit);border-radius:.75rem;margin:1.25rem 0;box-shadow:0 18px 40px -28px rgba(0,0,0,.45)}
 table{border-collapse:collapse;width:100%;min-width:44rem}
 th,td{text-align:left;padding:.875rem 1rem;border-top:1px solid var(--strek);vertical-align:top}
 thead th{border-top:0;color:var(--dempet);font-weight:500;font-size:.9375rem}
@@ -108,20 +107,20 @@ thead th{border-top:0;color:var(--dempet);font-weight:500;font-size:.9375rem}
 tfoot td{font-weight:700;font-size:1.125rem}
 
 /* Dialog */
-dialog{border:0;padding:0;border-radius:1.5rem;width:min(34rem,calc(100vw - 1.5rem));max-height:calc(100dvh - 2rem);color:var(--blekk);background:var(--hvit)}
-dialog::backdrop{background:rgba(13,24,45,.6)}
+dialog{border:0;padding:0;border-radius:.875rem;width:min(34rem,calc(100vw - 1.5rem));max-height:calc(100dvh - 2rem);color:var(--blekk);background:var(--hvit)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
 .dlg{padding:1.5rem}
 .dlg-topp{display:flex;justify-content:space-between;gap:1rem;align-items:start;margin-bottom:1rem}
-.lukk{background:#eef2f6;border:0;border-radius:99px;padding:.375rem .875rem;font-weight:500;font-size:.9375rem}
+.lukk{background:#eceef1;border:0;border-radius:.375rem;padding:.375rem .875rem;font-weight:500;font-size:.9375rem}
 label{display:block;font-weight:500;font-size:.9375rem}
-input,select,textarea{width:100%;min-width:0;border:1px solid #8495a7;border-radius:.75rem;padding:.6875rem .75rem;background:var(--hvit);margin-top:.3125rem;font-size:1rem}
+input,select,textarea{width:100%;min-width:0;border:1px solid #7f8896;border-radius:.375rem;padding:.6875rem .75rem;background:var(--hvit);margin-top:.3125rem;font-size:1rem}
 .to{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.875rem}
 form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
 .feilmld{color:var(--rod);font-weight:600}
 .feilmld:empty{display:none}
 .kode{display:flex;gap:.375rem;margin:.625rem 0 .5rem}
-.kode i{font-style:normal;font-weight:500;font-size:1.75rem;line-height:1;background:var(--mint);color:#07423b;border-radius:.75rem;padding:.8125rem 0;width:2.75rem;text-align:center;font-variant-numeric:tabular-nums}
-.ok{color:var(--nord);font-weight:600}
+.kode i{font-style:normal;font-weight:500;font-size:1.75rem;line-height:1;background:#000;color:#fff;border-radius:.375rem;padding:.8125rem 0;width:2.75rem;text-align:center;font-variant-numeric:tabular-nums}
+.ok{color:#1c6b3f;font-weight:600}
 .ikkeok{color:var(--rav);font-weight:600}
 .blokk{border-top:1px solid var(--strek);padding-top:1.25rem;margin-top:1.25rem}
 .logg{list-style:none;margin:.5rem 0 0;padding:0;font-size:.9375rem}
@@ -141,7 +140,7 @@ form{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
   .blaatime .tekst{padding-top:1rem}
   .innhold,.side{padding-left:1rem;padding-right:1rem}
   .hybel{grid-template-columns:2.25rem minmax(0,1fr) auto;padding:1rem;gap:.125rem .75rem}
-  .meny{position:fixed;inset:auto 0 0;background:var(--hvit);box-shadow:0 -8px 24px -12px rgba(20,34,61,.3);padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom));z-index:5}
+  .meny{position:fixed;inset:auto 0 0;background:var(--hvit);box-shadow:0 -8px 24px -12px rgba(0,0,0,.3);padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom));z-index:5}
   .meny button{flex:1;padding:.75rem .25rem;color:var(--dempet)}
   .meny button:hover{color:var(--blekk)}
   .meny button[aria-current=page]{background:var(--mint);color:var(--nord-m)}
@@ -245,7 +244,7 @@ function oversikt() {
     if (h > D.antall) { rader += `<button class="hybel ledig kommer" data-hybel="${h}"><span class="nr">${h}</span><span class="hvem"><b>Kommer snart</b><span>Ikke tatt i bruk ennå</span></span></button>`; continue; }
     const b = naaBor(h), n = neste(h)[0]; if (b) ute++;
     const strek = dager.map(d => { const x = D.bookinger.find(y => y.hybel === h && y.fra <= d && y.til > d); return `<i class="${!x ? "" : x === b ? "a" : "b"}"></i>`; }).join("");
-    rader += `<button class="hybel ${b ? "" : "ledig"}" data-hybel="${h}" aria-label="Hybel ${h}, ${b ? esc(b.navn) : "ledig"}"><span class="nr">${h}</span><span class="hvem"><b>${b ? esc(b.navn) : "Ledig"}</b><span>${b ? "Til " + kort(b.til) : n ? `${esc(n.navn)} kommer ${kort(n.fra)}` : "Ingen bookinger framover"}</span></span>${
+    rader += `<button class="hybel ${b ? "" : "ledig"}" data-hybel="${h}" aria-label="Hybel ${h}, ${b ? esc(b.navn) : "ledig"}"><span class="nr">${h}</span><span class="hvem"><b>${b ? esc(b.navn) : "Ledig"}</b>${b ? `<span class="datoer">Fra ${kort(b.fra)} til ${kort(b.til)}</span>` : ""}${n ? `<span>Neste: ${esc(n.navn)}, ${kort(n.fra)} til ${kort(n.til)}</span>` : b ? "" : "<span>Ingen bookinger framover</span>"}</span>${
       !b ? `<span class="merke tom">Ledig</span>` : b.laas === "feil" ? `<span class="merke obs">Kode mangler</span>` : b.laas === "sender" ? `<span class="merke tom">Sender kode</span>` : `<span class="merke">Utleid</span>`}<span class="belegg" aria-hidden="true">${strek}</span></button>`;
   }
   const feil = D.bookinger.filter(b => b.laas === "feil" && b.til > t);
@@ -256,9 +255,9 @@ function oversikt() {
   }
   hend.sort((a, b) => a[0] < b[0] ? -1 : 1);
   const dag = d => d === t ? "I dag" : d === pluss(t, 1) ? "I morgen" : kort(d), ledig = D.antall - ute;
-  return `<section class="blaatime"><svg viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#6b6f9b" d="M0 105 90 78 170 92 280 40 350 66 430 30 520 74 610 52 700 88 790 36 860 60 960 18 1050 70 1130 50 1200 80V180H0Z"/><path fill="#3f4f7d" d="M0 130 120 98 210 118 330 74 420 108 540 84 660 122 760 82 880 112 980 64 1080 106 1200 92V180H0Z"/><path fill="#22335a" d="M0 152 160 130 300 146 460 118 620 148 800 124 960 146 1090 122 1200 138V180H0Z"/></svg>
+  return `<section class="blaatime"><svg viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#5a1216" d="M0 105 90 78 170 92 280 40 350 66 430 30 520 74 610 52 700 88 790 36 860 60 960 18 1050 70 1130 50 1200 80V180H0Z"/><path fill="#2b0c0f" d="M0 130 120 98 210 118 330 74 420 108 540 84 660 122 760 82 880 112 980 64 1080 106 1200 92V180H0Z"/><path fill="#0b0506" d="M0 152 160 130 300 146 460 118 620 148 800 124 960 146 1090 122 1200 138V180H0Z"/></svg>
     <div class="tekst"><p class="stor">${ledig ? `${ute} av ${D.antall} utleid` : "Alt er utleid"}</p><p class="liten">${ledig === 0 ? "Ingen ledige hybler i dag" : ledig === 1 ? "Én hybel er ledig i dag" : `${ledig} hybler er ledige i dag`}</p></div></section>
-  <div class="innhold"><section><div class="hybler">${rader}</div><p class="forklar">Strekene viser belegget de neste 14 nettene. Lys grønn er neste gjest.</p></section>
+  <div class="innhold"><section><div class="hybler">${rader}</div><p class="forklar">Strekene viser belegget de neste 14 nettene. Grått er neste gjest.</p></section>
   <section class="plan">${feil.map(b => `<div class="varsel"><p><strong>Koden til ${esc(b.navn)} har ikke nådd låsen på Hybel ${b.hybel}.</strong> Gjesten kommer ikke inn før dette er løst.</p><button class="knapp" data-igjen="${b.id}">Prøv igjen</button></div>`).join("")}
     <h2>De neste to ukene</h2>
     <ul class="liste">${hend.map(([d, v, b]) => `<li><span class="naar">${dag(d)}</span><span class="hva">${esc(b.navn)} ${v} Hybel&nbsp;${b.hybel}${v === "kommer til" && !b.sms ? `<br><span class="obs-tekst">SMS ikke sendt</span>` : ""}</span><button data-booking="${b.id}" aria-label="Vis bookingen til ${esc(b.navn)}">Vis</button></li>`).join("") || `<li><span class="hva">Ingen kommer eller reiser.</span></li>`}</ul></section></div>`;
