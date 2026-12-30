@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hybler – demo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2317395c'/><rect x='4' y='4' width='8' height='8' fill='%23ffc94d'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --natt:#17395c; --fjord:#2b5d8c; --sno:#eaf1f7; --hvit:#fff;
+  --lys:#ffc94d; --blekk:#12283f; --dempet:#4d6478; --strek:#c5d4e1; --rod:#b3261e; --gronn:#1d6b4a;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sno);color:var(--blekk);font:400 1rem/1.5 "Schibsted Grotesk",system-ui,sans-serif;padding-bottom:5.5rem}
+h1,h2,h3,p{margin:0}
+h2{font-size:1.375rem;line-height:1.25;font-weight:700}
+h3{font-size:1.0625rem;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--fjord);outline-offset:2px}
+.demo{background:var(--lys);padding:.5rem 1rem;font-size:.875rem;display:flex;gap:.25rem 1rem;justify-content:center;flex-wrap:wrap;text-align:center}
+.demo button{background:none;border:0;padding:0;text-decoration:underline}
+.side{max-width:62rem;margin:0 auto;padding:1.5rem 1rem}
+.topp{display:flex;align-items:center;gap:1.5rem;max-width:62rem;margin:0 auto;padding:.875rem 1rem}
+.topp h1{font-size:1.25rem;font-weight:800;margin-right:auto}
+.meny{display:flex;gap:.25rem}
+.meny button{background:none;border:0;border-radius:.5rem;padding:.5rem .875rem;font-weight:500}
+.meny button[aria-current=page]{background:var(--natt);color:#fff}
+.knapp{background:var(--natt);color:#fff;border:2px solid var(--natt);border-radius:.5rem;padding:.625rem 1.125rem;font-weight:700}
+.knapp:hover{background:var(--fjord);border-color:var(--fjord)}
+.knapp.lett{background:none;color:var(--natt)}
+.knapp.lett:hover{background:#d8e5f0}
+.knapp.fare{background:none;color:var(--rod);border-color:var(--rod)}
+.knapp:disabled{opacity:.5;cursor:default}
+.rad{display:flex;flex-wrap:wrap;gap:.625rem;align-items:center}
+
+/* Huset */
+.himmel{background:var(--fjord);color:#fff;padding:1.75rem 1rem 0;overflow:hidden}
+.himmel .tekst{max-width:46rem;margin:0 auto 1.5rem}
+.himmel .tekst p{font-size:1.5rem;font-weight:700;line-height:1.25}
+.hus{max-width:46rem;margin:0 auto}
+.tak{height:3.25rem;background:#fff;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
+.vegg{background:var(--natt);margin:0 1.25rem;padding:1.5rem 1.25rem 1.75rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem 1rem}
+.vindu{border:4px solid #fff;border-radius:3px;min-height:6.75rem;padding:.5rem .625rem;text-align:left;background:#0f2943;color:#fff;display:flex;flex-direction:column;justify-content:space-between;line-height:1.25;overflow-wrap:anywhere}
+.vindu b{font-size:1rem}
+.vindu span{font-size:.875rem}
+.vindu.bebodd{background:var(--lys);color:var(--blekk)}
+.vindu.kommer{border-style:dashed;border-color:#8fb0cd;background:none}
+.vindu:hover{outline:3px solid #fff;outline-offset:2px}
+.vindu:focus-visible{outline-color:#fff}
+.vindu .feil{display:inline-block;margin-top:.25rem!important;font-weight:700;background:var(--rod);color:#fff;padding:.125rem .375rem;margin:0 -.25rem;border-radius:3px}
+.snobakke{height:1rem;background:var(--sno);margin:0 -1rem}
+
+.liste{list-style:none;padding:0;margin:.75rem 0 0}
+.liste li{border-top:1px solid var(--strek);padding:.75rem 0;display:flex;gap:.25rem 1rem;align-items:baseline;flex-wrap:wrap}
+.liste .naar{flex:0 0 8.5rem;font-weight:700}
+.liste .hva{flex:1 1 14rem}
+.liste button{background:none;border:0;padding:0;text-decoration:underline;font-weight:500;color:var(--fjord)}
+.dempet{color:var(--dempet)}
+.varsel{border-left:5px solid var(--rod);background:#fff;padding:.875rem 1rem;margin-bottom:1.5rem;display:flex;gap:.75rem 1rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+
+/* Kalender */
+.kal{overflow-x:auto;background:#fff;margin-top:1rem;border:1px solid var(--strek)}
+.kal-inn{min-width:58rem}
+.kal-rad{display:grid;grid-template-columns:6rem 1fr;border-top:1px solid var(--strek)}
+.kal-rad:first-child{border-top:0}
+.kal-navn{padding:.75rem;font-weight:700;position:sticky;left:0;background:#fff;z-index:2;border-right:1px solid var(--strek)}
+.spor{position:relative;display:grid;grid-template-columns:repeat(28,1fr);min-height:3rem}
+.dag{border-left:1px solid #e3ebf2;text-align:center;font-size:.8125rem;padding:.375rem 0;line-height:1.25}
+.dag.helg{background:#f1f6fa}
+.dag.idag{background:var(--natt);color:#fff;font-weight:700}
+.spor .dag.idag.tom{background:#d8e5f0}
+.stolpe{position:absolute;top:.4rem;bottom:.4rem;background:var(--lys);border:0;border-radius:4px;padding:0 .5rem;text-align:left;font-weight:500;font-size:.875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Faktura */
+.tabell{overflow-x:auto;background:#fff;border:1px solid var(--strek);margin:1rem 0}
+table{border-collapse:collapse;width:100%;min-width:42rem}
+th,td{text-align:left;padding:.625rem .75rem;border-top:1px solid var(--strek);vertical-align:top}
+thead th{border-top:0;color:var(--dempet);font-weight:500}
+.tall{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:800;border-top:2px solid var(--blekk)}
+
+/* Dialog */
+dialog{border:0;padding:0;border-radius:.75rem;width:min(36rem,calc(100vw - 1.5rem));max-height:calc(100dvh - 2rem);color:var(--blekk);background:#fff}
+dialog::backdrop{background:rgba(15,41,67,.65)}
+.dlg{padding:1.25rem}
+.dlg-topp{display:flex;justify-content:space-between;gap:1rem;align-items:start;margin-bottom:1rem}
+.lukk{background:none;border:0;text-decoration:underline;padding:.25rem}
+label{display:block;font-weight:500}
+input,select,textarea{width:100%;min-width:0;border:1.5px solid #7890a5;border-radius:.375rem;padding:.5625rem .625rem;background:#fff;margin-top:.25rem}
+.to{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.875rem}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:.875rem}
+.feilmld{color:var(--rod);font-weight:700}
+.feilmld:empty{display:none}
+.kode{display:flex;gap:.375rem;margin:.5rem 0}
+.kode i{font-style:normal;font-weight:800;font-size:1.75rem;line-height:1;background:var(--natt);color:#fff;border-radius:.375rem;padding:.625rem 0;width:2.625rem;text-align:center}
+.ok{color:var(--gronn);font-weight:700}
+.ikkeok{color:var(--rod);font-weight:700}
+.blokk{border-top:1px solid var(--strek);padding-top:1rem;margin-top:1.125rem}
+.logg{list-style:none;margin:.5rem 0 0;padding:0;font-size:.9375rem}
+.logg li{display:grid;grid-template-columns:7.5rem 1fr;gap:.75rem;padding:.375rem 0}
+.logg time{color:var(--dempet);font-variant-numeric:tabular-nums}
+#toast{position:fixed;left:50%;bottom:6rem;transform:translateX(-50%);background:var(--blekk);color:#fff;padding:.75rem 1.125rem;border-radius:.5rem;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;width:max-content;max-width:calc(100vw - 2rem)}
+#toast.vis{opacity:1}
+
+@media(min-width:44rem){body{padding-bottom:2rem}#toast{bottom:2rem}}
+@media(max-width:43.99rem){
+  .vegg{grid-template-columns:1fr 1fr;margin:0 .75rem;padding:1.125rem 1rem 1.375rem;gap:.875rem}
+  .vindu{min-height:5.5rem}
+  .himmel .tekst p{font-size:1.25rem}
+  .meny{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--strek);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom));z-index:5}
+  .meny button{flex:1;padding:.75rem .25rem}
+  .topp{padding:.75rem 1rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.demo,.topp,.ikkeprint,#toast{display:none!important}body{background:#fff;padding:0}.tabell{border:0;overflow:visible}table{min-width:0;font-size:.8125rem}}
+</style>
+</head>
+<body>
+<div class="demo"><span>Dette er en demo. Gjestene er oppdiktet, og ingen SMS blir sendt.</span><button id="nullstill">Start på nytt</button></div>
+<header class="topp">
+  <h1>Hybler</h1>
+  <nav class="meny" aria-label="Hovedmeny">
+    <button data-vis="oversikt">Oversikt</button>
+    <button data-vis="kalender">Kalender</button>
+    <button data-vis="faktura">Faktura</button>
+  </nav>
+  <button class="knapp" id="ny">Ny booking</button>
+</header>
+<main id="main"></main>
+<dialog id="dlg"><div class="dlg" id="dlgInn"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const LAGER = "hybel-demo-v1", $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* Datoer er alltid tekst (ÅÅÅÅ-MM-DD), regnet i UTC, så ingen dag kan forskyves av tidssone. */
+const to2 = n => String(n).padStart(2, "0");
+const iDag = () => { const d = new Date(); return `${d.getFullYear()}-${to2(d.getMonth()+1)}-${to2(d.getDate())}`; };
+const utc = d => Date.parse(d + "T00:00:00Z");
+const pluss = (d, n) => new Date(utc(d) + n * 864e5).toISOString().slice(0, 10);
+const netter = (a, b) => Math.round((utc(b) - utc(a)) / 864e5);
+const MND = ["januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember"];
+const kort = d => `${+d.slice(8)}. ${MND[+d.slice(5,7)-1].slice(0,3)}`;
+const lang = d => `${to2(+d.slice(8))}.${d.slice(5,7)}.${d.slice(0,4)}`;
+const mndNavn = m => { const t = MND[+m.slice(5)-1]; return t[0].toUpperCase() + t.slice(1) + " " + m.slice(0,4); };
+const kr = n => Math.round(n).toLocaleString("nb-NO") + " kr";
+const nyKode = () => "00" + (1000 + Math.floor(Math.random() * 9000));
+const naa = () => { const d = new Date(); return iDag() + " " + to2(d.getHours()) + ":" + to2(d.getMinutes()); };
+
+function startdata() {
+  const t = iDag(); let id = 0;
+  const b = (hybel, navn, tlf, fra, til, type, pris, kode, ekstra) =>
+    ({ id: ++id, hybel, navn, tlf, fra: pluss(t, fra), til: pluss(t, til), type, pris, kode, laas: "ok", sms: true, faktura: "", ...ekstra });
+  const bookinger = [
+    b(1, "Jonas Eriksen", "000 00 101", -52, 68, "mnd", 9500, "004817"),
+    b(2, "Marta Kowalska", "000 00 102", -6, 8, "natt", 650, "007362", { faktura: "Eksempel Bygg AS" }),
+    b(2, "Pawel Nowak", "000 00 103", 10, 24, "natt", 650, "002951", { sms: false, faktura: "Eksempel Bygg AS" }),
+    b(3, "Sara Lindqvist", "000 00 104", -20, -3, "natt", 700, "006148"),
+    b(3, "Henrik Moen", "000 00 105", 2, 9, "natt", 700, "009274", { sms: false }),
+    b(4, "Amina Yusuf", "000 00 106", -95, 87, "mnd", 9200, "003586"),
+    b(5, "Tomas Berg", "000 00 107", 0, 5, "natt", 750, "008439", { laas: "feil", sms: false }),
+    b(6, "Liv Karlsen", "000 00 108", -33, -12, "natt", 700, "005723"),
+  ];
+  const logg = [];
+  const l = (hybel, dag, kl, tekst) => logg.push({ hybel, t: pluss(t, dag) + " " + kl, tekst });
+  for (const x of bookinger) {
+    const start = netter(t, x.fra), slutt = Math.min(netter(t, x.til), 0);
+    l(x.hybel, Math.min(start - 2, -1), "10:12", `Booking opprettet for ${x.navn}`);
+    if (x.laas === "ok") l(x.hybel, Math.min(start - 2, -1), "10:13", `Kode ${x.kode} lagt på låsen`);
+    else l(x.hybel, -1, "10:23", `Kode ${x.kode} nådde ikke låsen`);
+    if (x.sms) l(x.hybel, Math.min(start - 1, -1), "12:30", `SMS med dørkode sendt til ${x.navn}`);
+    if (x.laas === "ok") for (let d = Math.max(start, slutt - 4); d < slutt; d++) {
+      l(x.hybel, d, `07:${to2(10 + (x.id * 7 + d * d) % 45)}`, `Døra åpnet innenfra`);
+      l(x.hybel, d, `16:${to2(10 + (x.id * 11 + d * d) % 45)}`, `Døra åpnet med koden til ${x.navn}`);
+    }
+    if (netter(t, x.til) <= 0) l(x.hybel, netter(t, x.til), "11:00", `Koden til ${x.navn} sluttet å virke`);
+  }
+  return { bookinger, logg, nesteId: id + 1, antall: 6, dag: t };
+}
+let D;
+function lagre() { try { localStorage.setItem(LAGER, JSON.stringify(D)); } catch {} }
+try { D = JSON.parse(localStorage.getItem(LAGER)); } catch {}
+if (!D || D.dag !== iDag()) D = startdata();
+D.bookinger.forEach(b => { if (b.laas === "sender") b.laas = "ok"; });
+
+let vis = "oversikt", kalFra = pluss(iDag(), -3), fMnd = iDag().slice(0, 7);
+const finn = id => D.bookinger.find(b => b.id === id);
+const naaBor = h => D.bookinger.find(b => b.hybel === h && b.fra <= iDag() && b.til > iDag());
+const neste = h => D.bookinger.filter(b => b.hybel === h && b.fra > iDag()).sort((a, b) => a.fra < b.fra ? -1 : 1);
+const krasj = (h, fra, til, unntatt) => D.bookinger.find(b => b.id !== unntatt && b.hybel === h && b.fra < til && fra < b.til);
+const loggfor = (h, tekst) => D.logg.push({ hybel: h, t: naa(), tekst });
+const prisTekst = b => `${kr(b.pris)} per ${b.type === "mnd" ? "måned" : "natt"}`;
+
+let toastT;
+function toast(s) { const e = $("#toast"); const d = $("#dlg"); (d.open ? d : document.body).append(e); e.textContent = s; e.classList.add("vis"); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove("vis"), 3200); }
+
+/* ---------- Sider ---------- */
+function tegn() {
+  document.querySelectorAll("[data-vis]").forEach(k => k.dataset.vis === vis ? k.setAttribute("aria-current", "page") : k.removeAttribute("aria-current"));
+  $("#main").innerHTML = { oversikt, kalender, faktura }[vis]();
+  lagre();
+}
+
+function oversikt() {
+  const t = iDag(); let ledig = 0, vinduer = "";
+  for (let h = 1; h <= 8; h++) {
+    if (h > D.antall) { vinduer += `<button class="vindu kommer" data-hybel="${h}"><b>Hybel ${h}</b><span>Kommer</span></button>`; continue; }
+    const b = naaBor(h), n = neste(h)[0]; if (!b) ledig++;
+    vinduer += `<button class="vindu ${b ? "bebodd" : ""}" data-hybel="${h}"><b>Hybel ${h}</b>${
+      b ? `<span>${esc(b.navn)}<br>${b.laas === "feil" ? `<span class="feil">Kode mangler</span>` : "til " + kort(b.til)}</span>`
+        : `<span>Ledig${n ? "<br>til " + kort(n.fra) : ""}</span>`}</button>`;
+  }
+  const feil = D.bookinger.filter(b => b.laas === "feil" && b.til > t);
+  const hend = [];
+  for (const b of D.bookinger) {
+    if (b.fra >= t && b.fra <= pluss(t, 14)) hend.push([b.fra, "kommer til", b]);
+    if (b.til >= t && b.til <= pluss(t, 14)) hend.push([b.til, "reiser fra", b]);
+  }
+  hend.sort((a, b) => a[0] < b[0] ? -1 : 1);
+  const dag = d => d === t ? "I dag" : d === pluss(t, 1) ? "I morgen" : kort(d);
+  return `<section class="himmel"><div class="tekst"><p>${ledig ? `${ledig} av ${D.antall} hybler er ledige i dag` : "Alle hyblene er utleid i dag"}</p></div>
+    <div class="hus"><div class="tak"></div><div class="vegg">${vinduer}</div></div><div class="snobakke"></div></section>
+  <div class="side">${feil.map(b => `<div class="varsel"><p><strong>Hybel ${b.hybel}: koden til ${esc(b.navn)} har ikke nådd låsen.</strong><br>Gjesten kommer ikke inn før dette er løst.</p><button class="knapp" data-igjen="${b.id}">Prøv igjen</button></div>`).join("")}
+    <h2>De neste to ukene</h2>
+    <ul class="liste">${hend.map(([d, v, b]) => `<li><span class="naar">${dag(d)}</span><span class="hva">${esc(b.navn)} ${v} Hybel ${b.hybel}${v === "kommer til" && !b.sms ? `<br><span class="dempet">SMS med dørkode er ikke sendt</span>` : ""}</span><button data-booking="${b.id}">Vis booking</button></li>`).join("") || `<li>Ingen kommer eller reiser.</li>`}</ul></div>`;
+}
+
+function kalender() {
+  const til = pluss(kalFra, 28), t = iDag(), dager = [...Array(28)].map((_, i) => pluss(kalFra, i));
+  const uke = d => new Date(utc(d)).getUTCDay();
+  const kl = d => (uke(d) % 6 === 0 ? " helg" : "") + (d === t ? " idag" : "");
+  let rader = `<div class="kal-rad"><div class="kal-navn"></div><div class="spor">${dager.map(d => `<div class="dag${kl(d)}">${"søn man tir ons tor fre lør".split(" ")[uke(d)]}<br>${+d.slice(8)}.</div>`).join("")}</div></div>`;
+  for (let h = 1; h <= D.antall; h++) {
+    const st = D.bookinger.filter(b => b.hybel === h && b.fra < til && b.til > kalFra).map(b => {
+      const a = Math.max(0, netter(kalFra, b.fra)), s = Math.min(28, netter(kalFra, b.til));
+      return `<button class="stolpe" style="left:calc(${a / .28}% + 2px);width:calc(${(s - a) / .28}% - 4px)" data-booking="${b.id}" title="${esc(b.navn)}">${esc(b.navn)}</button>`;
+    }).join("");
+    rader += `<div class="kal-rad"><div class="kal-navn">Hybel ${h}</div><div class="spor">${dager.map(d => `<div class="dag tom${kl(d)}"></div>`).join("")}${st}</div></div>`;
+  }
+  return `<div class="side"><div class="rad"><h2 style="margin-right:auto">${kort(kalFra)} til ${kort(pluss(til, -1))}</h2>
+    <button class="knapp lett" data-kal="-14">Tidligere</button><button class="knapp lett" data-kal="0">I dag</button><button class="knapp lett" data-kal="14">Senere</button></div>
+    <div class="kal" tabindex="0" aria-label="Kalender"><div class="kal-inn">${rader}</div></div></div>`;
+}
+
+/* En natt hører til datoen den begynner. Månedspris deles etter antall netter i måneden. */
+function linjer(m) {
+  const a = m + "-01", neste = pluss(a, 32).slice(0, 7) + "-01", iMnd = netter(a, neste);
+  return D.bookinger.filter(b => b.fra < neste && b.til > a).map(b => {
+    const f = b.fra > a ? b.fra : a, t = b.til < neste ? b.til : neste, n = netter(f, t);
+    return { b, f, t, n, iMnd, sum: Math.round(b.type === "mnd" ? b.pris * n / iMnd : b.pris * n) };
+  }).sort((x, y) => x.b.hybel - y.b.hybel || (x.f < y.f ? -1 : 1));
+}
+function faktura() {
+  const l = linjer(fMnd), valg = [];
+  for (let i = -4; i <= 3; i++) { const d = new Date(Date.UTC(+iDag().slice(0,4), +iDag().slice(5,7) - 1 + i, 1)).toISOString().slice(0, 7); valg.push(d); }
+  return `<div class="side"><h2>Fakturagrunnlag for ${mndNavn(fMnd).toLowerCase()}</h2>
+    <div class="rad ikkeprint" style="margin-top:1rem;align-items:end"><label style="flex:0 1 14rem">Måned<select id="fMnd">${valg.map(v => `<option value="${v}" ${v === fMnd ? "selected" : ""}>${mndNavn(v)}</option>`).join("")}</select></label>
+    <button class="knapp" id="csv" ${l.length ? "" : "disabled"}>Last ned til Excel</button><button class="knapp lett" id="pdf" ${l.length ? "" : "disabled"}>Skriv ut eller lagre PDF</button></div>
+    ${l.length ? `<div class="tabell"><table><thead><tr><th>Hybel</th><th>Gjest</th><th>Faktureres</th><th>Periode</th><th class="tall">Netter</th><th class="tall">Pris</th><th class="tall">Beløp</th></tr></thead><tbody>
+    ${l.map(x => `<tr><td>${x.b.hybel}</td><td>${esc(x.b.navn)}</td><td>${esc(x.b.faktura || x.b.navn)}</td><td>${kort(x.f)} til ${kort(x.t)}</td><td class="tall">${x.b.type === "mnd" ? `${x.n} av ${x.iMnd}` : x.n}</td><td class="tall">${prisTekst(x.b)}</td><td class="tall">${kr(x.sum)}</td></tr>`).join("")}
+    </tbody><tfoot><tr><td colspan="6">Sum</td><td class="tall">${kr(l.reduce((s, x) => s + x.sum, 0))}</td></tr></tfoot></table></div>
+    <p class="dempet">Tallene gjelder hele måneden, også netter som ikke er brukt ennå. Går et opphold over to måneder, deles det mellom dem.</p>` : `<p style="margin-top:1.5rem">Ingen opphold i ${mndNavn(fMnd).toLowerCase()}.</p>`}</div>`;
+}
+function lastNed() {
+  const trygg = s => { s = String(s); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+  const r = [["Hybel","Gjest","Faktureres","Fra","Til","Netter","Pristype","Pris","Beløp"], ...linjer(fMnd).map(x => [x.b.hybel, x.b.navn, x.b.faktura || x.b.navn, lang(x.f), lang(x.t), x.n, x.b.type === "mnd" ? "Per måned" : "Per natt", x.b.pris, x.sum])];
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + r.map(k => k.map(trygg).join(";")).join("\r\n")], { type: "text/csv" }));
+  a.download = `fakturagrunnlag-${fMnd}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast("Fakturagrunnlaget er lastet ned");
+}
+
+/* ---------- Dialoger ---------- */
+function aapne(tittel, html) {
+  $("#dlgInn").innerHTML = `<div class="dlg-topp"><h2>${tittel}</h2><button class="lukk" data-lukk>Lukk</button></div>${html}`;
+  if (!$("#dlg").open) $("#dlg").showModal(); $("#dlg").scrollTop = 0;
+}
+const loggHtml = h => `<div class="blokk"><h3>Logg for Hybel ${h}</h3><ul class="logg">${D.logg.map((l, i) => [l, i]).filter(([l]) => l.hybel === h && l.t <= naa()).sort(([a, i], [b, j]) => a.t === b.t ? j - i : a.t < b.t ? 1 : -1).slice(0, 25).map(([l]) => `<li><time>${kort(l.t.slice(0,10))} ${l.t.slice(11)}</time><span>${esc(l.tekst)}</span></li>`).join("") || "<li>Ingen hendelser ennå.</li>"}</ul></div>`;
+
+function visHybel(h) {
+  if (h > D.antall) return aapne(`Hybel ${h}`, `<p>Hybelen er ikke tatt i bruk ennå. Når låsen er montert, legger du den til her.</p><p style="margin-top:1rem"><button class="knapp" data-aktiver="${h}">Ta i bruk Hybel ${h}</button></p>`);
+  const b = naaBor(h), n = neste(h);
+  if (b) return visBooking(b.id);
+  aapne(`Hybel ${h} er ledig`, `<button class="knapp" data-nyi="${h}">Ny booking</button>
+    ${n.length ? `<div class="blokk"><h3>Kommende gjester</h3><ul class="liste">${n.map(x => `<li><span class="hva">${esc(x.navn)}, ${kort(x.fra)} til ${kort(x.til)}</span><button data-booking="${x.id}">Vis booking</button></li>`).join("")}</ul></div>` : ""}${loggHtml(h)}`);
+}
+
+function visBooking(id) {
+  const b = finn(id); if (!b) return;
+  const ferdig = b.til <= iDag(), n = neste(b.hybel).filter(x => x.id !== id);
+  const st = ferdig ? `<p class="dempet">Koden er slettet fra låsen.</p>`
+    : b.laas === "ok" ? `<p class="ok">Koden er på låsen</p>`
+    : b.laas === "sender" ? `<p>Legger koden på låsen …</p>`
+    : `<p class="ikkeok">Koden har ikke nådd låsen</p>`;
+  aapne(esc(b.navn), `<p>Hybel ${b.hybel}, ${lang(b.fra)} til ${lang(b.til)}<br>Telefon ${esc(b.tlf)}<br>${prisTekst(b)}${b.faktura ? `, faktureres ${esc(b.faktura)}` : ""}</p>
+    <div class="blokk"><h3>Dørkode</h3><div class="kode" role="img" aria-label="Kode ${b.kode}">${[...b.kode].map(c => `<i>${c}</i>`).join("")}</div>${st}
+    ${ferdig ? "" : `<div class="rad" style="margin-top:.875rem">${b.laas === "feil" ? `<button class="knapp" data-igjen="${id}">Prøv igjen</button>` : `<button class="knapp" data-sms="${id}" ${b.laas === "ok" ? "" : "disabled"}>${b.sms ? "Send SMS på nytt" : "Send SMS"}</button>`}<button class="knapp lett" data-nykode="${id}" ${b.laas === "sender" ? "disabled" : ""}>Lag ny kode</button></div>`}</div>
+    ${ferdig ? "" : `<div class="blokk"><h3>Endre opphold</h3><form data-endre="${id}" style="margin-top:.5rem"><div class="to"><label>Fra<input type="date" name="fra" value="${b.fra}" required></label><label>Til<input type="date" name="til" value="${b.til}" required></label></div><p class="feilmld" role="alert"></p><div class="rad"><button class="knapp lett">Lagre datoer</button><button type="button" class="knapp fare" data-slutt="${id}">${b.fra <= iDag() ? "Avslutt i dag" : "Slett booking"}</button></div></form></div>`}
+    ${n.length ? `<div class="blokk"><h3>Neste gjest</h3><p>${esc(n[0].navn)}, fra ${lang(n[0].fra)}</p></div>` : ""}${loggHtml(b.hybel)}`);
+}
+
+function nyBooking(h) {
+  const f = h || [...Array(D.antall)].map((_, i) => i + 1).find(x => !naaBor(x)) || 1;
+  aapne("Ny booking", `<form id="nyForm"><label>Hybel<select name="hybel">${[...Array(D.antall)].map((_, i) => `<option value="${i+1}" ${i + 1 === f ? "selected" : ""}>Hybel ${i+1}</option>`).join("")}</select></label>
+    <label>Navn<input name="navn" required maxlength="60" autocomplete="off"></label>
+    <label>Telefon<input name="tlf" type="tel" required maxlength="20" autocomplete="off"></label>
+    <div class="to"><label>Fra<input type="date" name="fra" value="${iDag()}" required></label><label>Til<input type="date" name="til" value="${pluss(iDag(), 1)}" required></label></div>
+    <div class="to"><label>Betaling<select name="type"><option value="natt">Per natt</option><option value="mnd">Per måned</option></select></label><label>Pris i kroner<input name="pris" type="number" min="0" step="1" value="700" required></label></div>
+    <label>Hvem faktureres? (valgfritt)<input name="faktura" maxlength="60" placeholder="Tomt betyr gjesten selv" autocomplete="off"></label>
+    <p class="feilmld" role="alert"></p><button class="knapp">Lagre og lag dørkode</button></form>`);
+}
+
+function visSms(id) {
+  const b = finn(id);
+  aapne("Send SMS", `<form data-smsform="${id}"><p>Til ${esc(b.navn)}, ${esc(b.tlf)}</p><label>Melding<textarea name="tekst" rows="6" required>Hei ${esc(b.navn.split(" ")[0])}! Velkommen til Hybel ${b.hybel}, Eksempelveien 1, Tromsø.
+Dørkode: ${b.kode}
+Koden virker fra ${lang(b.fra)} kl. 15:00 til ${lang(b.til)} kl. 11:00.</textarea></label>
+    <p class="dempet">I demoen blir ikke meldingen sendt på ordentlig.</p><div class="rad"><button class="knapp">Send SMS</button><button type="button" class="knapp lett" data-booking="${id}">Tilbake</button></div></form>`);
+}
+
+/* Etterligner tiden det tar før låsen bekrefter koden. */
+function leggPaaLaas(id) {
+  const b = finn(id); b.laas = "sender"; const kode = b.kode; lagre();
+  tegn(); visBooking(id);
+  setTimeout(() => {
+    const x = finn(id); if (!x || x.kode !== kode || x.laas !== "sender") return;
+    x.laas = "ok"; loggfor(x.hybel, `Kode ${kode} lagt på låsen`); tegn();
+    if ($("#dlg").open && $(`#dlgInn [data-sms="${id}"]`)) visBooking(id);
+    toast(`Koden er på låsen til Hybel ${x.hybel}`);
+  }, 2200);
+}
+
+/* ---------- Hendelser ---------- */
+document.addEventListener("click", e => {
+  const k = e.target.closest("button"); if (!k) return; const d = k.dataset;
+  if (d.vis) { vis = d.vis; tegn(); scrollTo(0, 0); }
+  else if (k.id === "ny") nyBooking();
+  else if (k.id === "nullstill") { D = startdata(); vis = "oversikt"; tegn(); toast("Demoen er startet på nytt"); }
+  else if (k.id === "csv") lastNed();
+  else if (k.id === "pdf") print();
+  else if ("lukk" in d) $("#dlg").close();
+  else if (d.kal) { kalFra = d.kal === "0" ? pluss(iDag(), -3) : pluss(kalFra, +d.kal); tegn(); }
+  else if (d.hybel) visHybel(+d.hybel);
+  else if (d.booking) visBooking(+d.booking);
+  else if (d.nyi) nyBooking(+d.nyi);
+  else if (d.aktiver) { D.antall = Math.max(D.antall, +d.aktiver); tegn(); visHybel(+d.aktiver); toast(`Hybel ${d.aktiver} er tatt i bruk`); }
+  else if (d.igjen) leggPaaLaas(+d.igjen);
+  else if (d.nykode) { const b = finn(+d.nykode); b.kode = nyKode(); b.sms = false; loggfor(b.hybel, `Ny kode laget for ${b.navn}`); leggPaaLaas(b.id); }
+  else if (d.sms) visSms(+d.sms);
+  else if (d.slutt) {
+    if (!d.sikker) { d.sikker = "1"; k.textContent = "Trykk igjen for å bekrefte"; return; }
+    const b = finn(+d.slutt);
+    if (b.fra < iDag()) { b.til = iDag(); loggfor(b.hybel, `Oppholdet til ${b.navn} avsluttet, koden slettet`); toast("Oppholdet er avsluttet"); }
+    else { D.bookinger = D.bookinger.filter(x => x !== b); loggfor(b.hybel, `Bookingen til ${b.navn} slettet`); toast("Bookingen er slettet"); }
+    $("#dlg").close(); tegn();
+  }
+});
+document.addEventListener("change", e => { if (e.target.id === "fMnd") { fMnd = e.target.value; tegn(); } });
+document.addEventListener("submit", e => {
+  e.preventDefault(); const s = e.target, v = Object.fromEntries(new FormData(s)), feil = t => { s.querySelector(".feilmld").textContent = t; };
+  const datofeil = (h, unntatt) => {
+    if (v.til <= v.fra) return "Til-datoen må være etter fra-datoen.";
+    const x = krasj(h, v.fra, v.til, unntatt);
+    return x ? `Hybel ${h} er opptatt av ${x.navn} fra ${lang(x.fra)} til ${lang(x.til)}. Velg andre datoer eller en annen hybel.` : "";
+  };
+  if (s.id === "nyForm") {
+    const h = +v.hybel, f = !v.navn.trim() ? "Skriv inn navnet på gjesten." : v.tlf.replace(/\D/g, "").length < 8 ? "Telefonnummeret må ha minst 8 sifre." : datofeil(h);
+    if (f) return feil(f);
+    const b = { id: D.nesteId++, hybel: h, navn: v.navn.trim(), tlf: v.tlf.trim(), fra: v.fra, til: v.til, type: v.type, pris: +v.pris, faktura: v.faktura.trim(), kode: nyKode(), laas: "sender", sms: false };
+    D.bookinger.push(b); loggfor(h, `Booking opprettet for ${b.navn}`); leggPaaLaas(b.id);
+  } else if (s.dataset.endre) {
+    const b = finn(+s.dataset.endre), f = datofeil(b.hybel, b.id); if (f) return feil(f);
+    b.fra = v.fra; b.til = v.til; loggfor(b.hybel, `Oppholdet til ${b.navn} endret til ${kort(b.fra)}–${kort(b.til)}`); tegn(); visBooking(b.id); toast("Datoene er lagret, og koden følger med");
+  } else if (s.dataset.smsform) {
+    const b = finn(+s.dataset.smsform); b.sms = true; loggfor(b.hybel, `SMS med dørkode sendt til ${b.navn}`); tegn(); visBooking(b.id); toast("SMS sendt (bare på liksom i demoen)");
+  }
+});
+$("#dlg").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+$("#dlg").addEventListener("close", () => document.body.append($("#toast")));
+tegn();
+</script>
+</body>
+</html>
