@@ -1,0 +1,97 @@
+/* Design 4: veien. Asfalt, norske skiltfarger og vogntog. Bygger på stil.css. */
+:root{--natt:#26282b;--blekk:#1b1c1e;--dempet:#54585e;--is:#eef1f4;--strek:#d9dde2}
+body{font-family:"Overpass",system-ui,sans-serif}
+h1,h2,h3,.knapp{letter-spacing:0}
+h2{font-weight:800}
+.hode{background:#26282b}
+.demo{background:#17181a}
+.stolpe{background:#1a5c9e}.stolpe:hover{background:#12477c}
+.tavle{position:relative;height:21rem;overflow:hidden;background:linear-gradient(#7fa3cf 0,#b9c9e2 38%,#f5d3c8 72%,#fbe3c9 100%)}
+.landskap{position:absolute;inset:auto 0 0;height:190px}
+.lag{position:absolute;left:0;bottom:0;max-width:none;will-change:transform}
+
+/* Skiltportalen */
+.portal{position:relative;max-width:68rem;margin:0 auto;padding:1.75rem 2.5rem 0;display:flex;gap:1rem;align-items:flex-start}
+.portal::before{content:"";position:absolute;left:.5rem;right:.5rem;top:1.125rem;height:.625rem;background:#8b949e;border-top:2px solid #b8c0c8;border-bottom:2px solid #69717a}
+.portal::after{content:"";position:absolute;left:.875rem;right:.875rem;top:1.125rem;height:24rem;border:solid #8b949e;border-width:0 .625rem;pointer-events:none}
+.skilt{position:relative;z-index:1;flex:1;min-width:0;display:flex;gap:.875rem;align-items:center;text-align:left;border-radius:.625rem;padding:.875rem 1rem;box-shadow:0 5px 14px rgba(20,30,45,.3);line-height:1.25}
+.skilt b{display:block;font-size:1.25rem;font-weight:800;overflow-wrap:anywhere}
+.skilt div>span{font-weight:600}
+.skilt.bla{background:#0b5aa6;color:#fff;border:3px solid #fff;outline:3px solid #0b5aa6}
+.skilt.gul{background:#ffc400;color:#111;border:3px solid #111;outline:3px solid #ffc400}
+.skilt.gul:hover{background:#ffd23d}
+.skilt .p{flex:none;background:#fff;color:#0b5aa6;font-weight:800;font-size:2rem;line-height:1;width:3rem;height:3rem;border-radius:.375rem;display:grid;place-items:center;padding-top:.25rem}
+.pil svg{width:2.25rem;height:2.25rem;fill:none;stroke:#111;stroke-width:3.5;display:block}
+
+.fare{background:#26282b;color:#fff}
+.farevarsel{max-width:68rem;margin:0 auto;padding:.75rem 1.25rem;display:flex;gap:1rem;align-items:center}
+.farevarsel p{flex:1}
+.farevarsel .knapp{background:#ffc400;border-color:#ffc400;color:#111}
+.trekant{flex:none;width:2.75rem;height:2.45rem;background:#dc1a1f;clip-path:polygon(50% 0,100% 100%,0 100%);position:relative}
+.trekant::before{content:"!";position:absolute;inset:.5rem .4375rem .25rem;background:#ffc400;clip-path:polygon(50% 0,100% 100%,0 100%);color:#111;font-weight:800;text-align:center;line-height:2rem;font-size:1.125rem}
+
+/* Veien */
+.vei{overflow-x:auto;background:#46494e;cursor:grab;user-select:none;scrollbar-color:#8b949e #26282b;position:relative}
+.vei.drar{cursor:grabbing}.vei.drar *{cursor:grabbing}
+.vei:focus-visible{outline-offset:-3px}
+.vei-inn{position:relative}
+.stolper{display:flex;background:#e9edf1;border-bottom:.375rem solid #ffc400}
+.hjorne{flex:none;width:116px;position:sticky;left:0;background:#e9edf1;z-index:4}
+.post{flex:none;width:64px;text-align:center;padding:.5rem 0 .375rem;line-height:1.1}
+.post small{display:block;color:var(--dempet);font-size:.8125rem;white-space:nowrap}
+.post b{font-size:1.25rem;font-weight:800}
+.post.helg b{color:#b5151a}
+.post.idag{background:#dc1a1f;color:#fff}.post.idag small,.post.idag b{color:#fff}
+.fil{display:flex;height:5.75rem;position:relative}
+.fil+.fil::before{content:"";position:absolute;left:116px;right:0;top:-2px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 48px,transparent 48px 128px);opacity:.85}
+.fil:last-of-type{border-bottom:.375rem solid #fff}
+.filskilt{flex:none;width:108px;margin:.5rem 4px;position:sticky;left:4px;z-index:3;background:#0b5aa6;color:#fff;border:2px solid #fff;outline:2px solid #0b5aa6;border-radius:.375rem;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:.25rem}
+.filskilt b{font-size:2rem;font-weight:800;line-height:1}
+.filskilt span{font-size:.875rem;font-weight:600;white-space:nowrap}
+.filskilt.ledig{background:#13703f;outline-color:#13703f}
+.filskilt.arbeid{background:#ffc400;outline-color:#ffc400;border-color:#111;color:#111}
+.filskilt:hover{filter:brightness(1.12)}
+.bane{flex:1;position:relative;cursor:copy}
+.fil.stengt .bane{cursor:default;background:#5b5e63}
+.sperre{position:sticky;left:132px;width:min(34rem,calc(100vw - 150px));height:100%;display:flex;align-items:center;gap:1rem;color:#fff;font-weight:700;white-space:nowrap}
+.sperre i{flex:1;height:1.5rem;border-radius:3px;background:repeating-linear-gradient(115deg,#dc1a1f 0 22px,#fff 22px 44px);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.idaglinje{position:absolute;top:3.25rem;bottom:0;width:4px;margin-left:-2px;background:#dc1a1f;z-index:0;pointer-events:none;box-shadow:0 0 12px rgba(255,60,60,.8)}
+
+/* Vogntogene */
+.bil{position:absolute;z-index:1;top:.75rem;height:4.125rem;background:none;border:0;padding:0;display:flex;align-items:flex-start;text-align:left;color:var(--tekst);filter:drop-shadow(0 5px 4px rgba(0,0,0,.35))}
+.bil:hover{z-index:2;filter:drop-shadow(0 8px 7px rgba(0,0,0,.5)) brightness(1.06)}
+.bil:focus-visible{outline-color:#ffc400}
+.hytte{flex:none;width:44px;height:57px;margin-top:1px}
+.henger{flex:1;min-width:0;height:3.125rem;background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,0) 22%,rgba(0,0,0,0) 80%,rgba(0,0,0,.2)),repeating-linear-gradient(90deg,transparent 0 62px,rgba(0,0,0,.09) 62px 64px),var(--lakk);border-radius:3px;border-bottom:4px solid #1b1c1e;margin-left:2px;overflow:clip;display:flex;align-items:center}
+.navn{position:sticky;left:132px;padding:0 .75rem;min-width:0;max-width:100%;line-height:1.15;overflow:hidden;white-space:nowrap}
+.navn b,.navn small{display:block;overflow:hidden;text-overflow:ellipsis}
+.navn b{font-size:1.0625rem;font-weight:800;padding-top:.125rem}
+.navn small{font-size:.8125rem;font-weight:600}
+.hjul{position:absolute;bottom:0;width:20px;height:20px;border-radius:50%;background:conic-gradient(#c9ced4 0 12%,#5d646c 12% 25%,#c9ced4 25% 37%,#5d646c 37% 50%,#c9ced4 50% 62%,#5d646c 62% 75%,#c9ced4 75% 87%,#5d646c 87%);box-shadow:inset 0 0 0 5px #141516}
+.bil.kjort{opacity:.45}
+.bil.nod .henger{box-shadow:0 0 0 3px #ffc400}
+.blink{opacity:.25}
+.bil.nod .blink{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:1}}
+.vei.start .bil{animation:rull 1.7s cubic-bezier(.12,.75,.2,1) backwards;animation-delay:calc(var(--nr)*90ms)}
+.vei.start .hjul{animation:snurr 1.7s cubic-bezier(.12,.75,.2,1) backwards}
+@keyframes rull{from{transform:translateX(110vw)}}
+@keyframes snurr{from{transform:rotate(1440deg)}}
+.veikant{max-width:68rem;margin:0 auto;padding:1.25rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.875rem 2rem;align-items:center}
+.farger{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.375rem 1.25rem}
+.farger span{display:flex;gap:.5rem;align-items:center}
+.farger i{width:1.5rem;height:.875rem;border-radius:2px;border:1px solid #8b949e}
+@media(max-width:43.99rem){
+  .tavle{height:20.5rem}
+  .portal{padding:1.5rem 1.75rem 0;flex-wrap:wrap;gap:.625rem}
+  .portal::before{top:.75rem}.portal::after{top:.75rem;left:.625rem;right:.625rem}
+  .skilt{flex:1 1 100%;padding:.4375rem .75rem}
+  .skilt b{font-size:1.0625rem}.skilt div>span{font-size:.9375rem}
+  .skilt .p{width:2.25rem;height:2.25rem;font-size:1.5rem}.pil svg{width:1.75rem;height:1.75rem}
+  .farevarsel{padding:.75rem 1rem;gap:.75rem;font-size:.9375rem;line-height:1.35}
+  .farevarsel .knapp{flex:none;padding:.5rem .75rem}
+  .hjorne{width:76px}.filskilt{width:68px}.filskilt b{font-size:1.625rem}.filskilt span{font-size:.75rem}
+  .fil+.fil::before{left:76px}.navn{left:88px}.sperre{left:88px;width:calc(100vw - 104px);font-size:.875rem;gap:.625rem}
+  .veikant{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.bil,.hjul,.blink{animation:none!important}.bil.nod .blink{opacity:1}}

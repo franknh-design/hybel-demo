@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=1">
+<link rel="stylesheet" href="stil.css?v=2">
 </head>
 <body>
-<div class="demo"><span>Dette er en demo. Gjestene er oppdiktet, og ingen SMS blir sendt.</span><span class="veksle"><a href="./" aria-current="page">Design 1</a><a href="design-2.html">Design 2</a></span><button id="nullstill">Start på nytt</button></div>
+<div class="demo"><span>Dette er en demo. Gjestene er oppdiktet, og ingen SMS blir sendt.</span><span class="veksle" role="group" aria-label="Velg design"><b>Design</b><a href="./" aria-current="page" aria-label="Design 1">1</a><a href="design-2.html" aria-label="Design 2">2</a><a href="design-3.html" aria-label="Design 3">3</a><a href="design-4.html" aria-label="Design 4">4</a></span><button id="nullstill">Start på nytt</button></div>
 <header class="hode"><div class="topp">
   <h1>Hybler</h1>
   <nav class="meny" aria-label="Hovedmeny">
@@ -28,6 +28,6 @@
 <dialog id="dlg"><div class="dlg" id="dlgInn"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

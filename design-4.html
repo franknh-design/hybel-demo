@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hybler – demo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23000'/><rect x='4' y='4' width='8' height='8' fill='%23ed1f24'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css?v=2">
+<link rel="stylesheet" href="design-4.css?v=1">
+</head>
+<body>
+<div class="demo"><span>Dette er en demo. Gjestene er oppdiktet, og ingen SMS blir sendt.</span><span class="veksle" role="group" aria-label="Velg design"><b>Design</b><a href="./" aria-label="Design 1">1</a><a href="design-2.html" aria-label="Design 2">2</a><a href="design-3.html" aria-label="Design 3">3</a><a href="design-4.html" aria-current="page" aria-label="Design 4">4</a></span><button id="nullstill">Start på nytt</button></div>
+<header class="hode"><div class="topp">
+  <h1>Hybler</h1>
+  <nav class="meny" aria-label="Hovedmeny">
+    <button data-vis="oversikt">Oversikt</button>
+    <button data-vis="kalender">Kalender</button>
+    <button data-vis="faktura">Faktura</button>
+    <button data-vis="firmaer">Firmaer</button>
+    <button data-vis="oppsett">Oppsett</button>
+  </nav>
+  <button class="knapp" id="ny">Ny booking</button>
+</div></header>
+<main id="main"></main>
+<dialog id="dlg"><div class="dlg" id="dlgInn"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js?v=2"></script>
+<script src="design-4.js?v=1"></script>
+</body>
+</html>

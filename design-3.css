@@ -1,0 +1,76 @@
+/* Design 3: natt og nordlys. Bygger på stil.css. */
+:root{--natt:#0a1228;--blekk:#eef3ff;--dempet:#a9b8d8;--is:#0a1228;--hvit:#141f3d;--strek:#2a3860;--mint:#1c2c55;--nord-m:#ff8a8c;--rav:#ffbe6b;--rav-l:#33281f;--rod:#ff8a8c;color-scheme:dark}
+body{font-family:"Sora",system-ui,sans-serif}
+body.i-scene{padding-bottom:0}
+h2{font-weight:600}
+.hode{background:#0a1228}
+.i-scene .hode{background:rgba(10,18,40,.55);backdrop-filter:blur(12px);position:relative;z-index:4}
+.demo{background:#060b1a}
+.demo a[aria-current]{color:#0a1228}
+.knapp:hover{background:#b8151a}
+.knapp.lett{background:none;color:#eef3ff;border-color:#5a6da3}
+.knapp.lett:hover{background:#1c2c55}
+.knapp.fare{background:none;color:#ff9b9d;border-color:#8a4550}
+.knapp.fare:hover{background:#3a1c2c}
+.lukk,.felt button,.boble,.brreg{background:#22315c;color:#eef3ff}
+.felt button:hover,.treff button:hover{background:#30437a}
+input,select,textarea{background:#0d1630;border-color:#64759f}
+.kode i{background:#0a1228;color:#7dffc4;border:1px solid #2f6f62}
+.ok{color:#7dffc4}.obs-tekst,.ikkeok{color:#ffbe6b}
+dialog{background:#141f3d;box-shadow:0 0 0 1px #33457a,0 30px 80px rgba(0,0,0,.6)}
+.varsel .knapp{background:#ffbe6b;border-color:#ffbe6b;color:#2a1a05}
+.betaler th,.betaler td{background:#1c2a52}
+.dag.helg{background:#18244a}.dag.tom.idag{background:#1c2c55}
+.dag.idag{color:#fff}
+.stolpe{background:linear-gradient(90deg,#1b8f73,#2f6ea8);color:#fff}
+.stolpe:hover{background:#2f6ea8}
+#toast{background:#eef3ff;color:#0a1228}
+@media(max-width:43.99rem){.meny{background:#0d1630}.meny button[aria-current=page]{color:#fff}}
+
+.scene{position:relative;height:calc(100dvh - 7.25rem);min-height:36rem;overflow:hidden;background:linear-gradient(#060b1f,#1b2c59)}
+#lerret{position:absolute;inset:0}
+.topptekst{position:absolute;top:1.5rem;left:0;right:0;max-width:68rem;margin:auto;padding:0 1.25rem;pointer-events:none;text-shadow:0 2px 20px rgba(4,8,24,.8)}
+.topptekst .stor{font-size:clamp(2rem,4.6vw,3.5rem);font-weight:600;letter-spacing:-.045em;line-height:1.05}
+.topptekst p+p{margin-top:.5rem;font-size:1.0625rem;color:#dbe6ff}
+.varsler{position:absolute;top:1.5rem;right:max(1.25rem,calc(50% - 32.75rem));width:20rem;display:grid;gap:.75rem;z-index:3}
+.scene .varsel{margin:0;background:rgba(38,27,20,.82);backdrop-filter:blur(10px);border:1px solid #8a5d2b;font-size:.9375rem;padding:.875rem 1rem}
+.scene .varsel .knapp{padding:.4375rem .875rem}
+.romskilt{position:absolute;left:0;top:0;border:1px solid rgba(255,255,255,.28);border-radius:.5rem;background:rgba(9,16,38,.78);color:#fff;padding:.1875rem .5rem;display:flex;gap:.4375rem;align-items:baseline;font-size:.8125rem;white-space:nowrap;overflow:hidden;visibility:hidden}
+.med3d .romskilt{visibility:visible}
+.romskilt span{overflow:hidden;text-overflow:ellipsis}
+.romskilt b{font-size:1rem}
+.romskilt.opptatt b{color:#ffcf87}
+.romskilt.ledig{color:#c3d0ee}.romskilt.kommer{color:#93a3c8}
+.romskilt.feil{border-color:#ff9d45;background:#7a3208}
+.romskilt:hover,.romskilt:focus-visible{background:#fff;color:#0a1228;z-index:2}
+.romskilt:hover b{color:#c4161b}
+.spole{position:absolute;left:50%;bottom:1.5rem;transform:translateX(-50%);width:min(46rem,calc(100% - 2rem));display:flex;gap:1rem;align-items:center;background:rgba(10,18,40,.72);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);border-radius:1.25rem;padding:.75rem 1rem;z-index:3}
+.spole label{flex:1;min-width:0;font-weight:600}
+.spole input{appearance:none;border:0;padding:0;height:1.5rem;background:none;margin:.125rem 0 0;display:block;cursor:pointer}
+.spole input::-webkit-slider-runnable-track{height:.375rem;border-radius:9px;background:linear-gradient(90deg,#39e6a3 var(--p,0%),#3a4a78 var(--p,0%))}
+.spole input::-moz-range-track{height:.375rem;border-radius:9px;background:linear-gradient(90deg,#39e6a3 var(--p,0%),#3a4a78 var(--p,0%))}
+.spole input::-webkit-slider-thumb{appearance:none;width:1.375rem;height:1.375rem;border-radius:50%;background:#fff;margin-top:-.5rem;box-shadow:0 0 0 4px rgba(57,230,163,.35)}
+.spole input::-moz-range-thumb{width:1.375rem;height:1.375rem;border:0;border-radius:50%;background:#fff}
+.spill{flex:none;width:3rem;height:3rem;border-radius:50%;border:0;background:#dc1a1f;display:grid;place-items:center}
+.spill:hover{background:#f02a30}
+.spill svg{width:1.5rem;fill:#fff}
+.spole .knapp{padding:.5rem .875rem}
+.spole .knapp:disabled{opacity:.4;cursor:default}
+.uten3d .skilter{position:absolute;inset:14rem 1rem 8rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.75rem;max-width:60rem;margin:auto}
+.uten3d .romskilt{position:static;visibility:visible;padding:1rem;font-size:1rem}
+.uten3d .romskilt.opptatt{background:#7a4d12}
+@media(max-width:43.99rem){
+  .scene{height:calc(100dvh - 14rem);min-height:33rem}
+  body.i-scene{padding-bottom:4rem}
+  .topptekst{top:.875rem;padding:0 1rem}
+  .topptekst p+p{margin-top:.125rem;font-size:.9375rem}
+  .varsler{top:5.25rem;left:1rem;right:1rem;width:auto;gap:.5rem}
+  .i-scene .hode{backdrop-filter:none;background:#0a1228}
+  .scene .varsel{display:flex;gap:.75rem;align-items:center;padding:.5rem .75rem;font-size:.8125rem;line-height:1.35}
+  .scene .varsel p{margin:0;flex:1}
+  .scene .varsel .knapp{flex:none}
+  .spole{bottom:.75rem;padding:.5rem .75rem;gap:.75rem;width:calc(100% - 1.5rem);font-size:.875rem}
+  .spill{width:2.625rem;height:2.625rem}
+  .spole .knapp{padding:.375rem .625rem}
+  .romskilt{font-size:.75rem}
+}
