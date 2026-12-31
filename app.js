@@ -1,5 +1,5 @@
 "use strict";
-const LAGER = "hybel-demo-v4", $ = s => document.querySelector(s);
+const LAGER = "hybel-demo-v5", $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* Datoer er alltid tekst (ÅÅÅÅ-MM-DD), regnet i UTC, så ingen dag kan forskyves av tidssone. */
@@ -27,7 +27,7 @@ function startdata() {
     b(3, "Sara Lindqvist", "000 00 104", -20, -3, "natt", 700, "006148", { kurs: "Lastebil", firma: 1 }),
     b(3, "Henrik Moen", "000 00 105", 2, 9, "natt", 700, "009274", { kurs: "Lett lastebil", adresse: "", postnr: "", sted: "", sms: false }),
     b(4, "Amina Yusuf", "000 00 106", -95, 87, "mnd", 9200, "003586", { kurs: "Yrkessjåfør grunnutdanning" }),
-    b(5, "Tomas Berg", "000 00 107", 0, 5, "natt", 750, "008439", { kurs: "Yrkessjåfør etterutdanning", firma: 2, laas: "feil", sms: false }),
+    b(5, "Tomas Berg", "000 00 107", 0, 5, "natt", 750, "008439", { kurs: "Yrkessjåfør etterutdanning", firma: 2, sms: false }),
     b(6, "Liv Karlsen", "000 00 108", -33, -12, "natt", 700, "005723", { kurs: "Lastebil", firma: 2 }),
   ];
   const logg = [];
